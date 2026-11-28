@@ -1,14 +1,16 @@
 """Exact budget reversible wider stencil with minimal nonlocal variance transport."""
 from pathlib import Path
-import numpy as np,json,hashlib
+import numpy as np,json,hashlib,sys
 from scipy.optimize import linprog
 from scipy.linalg import eigvalsh
 D=Path(__file__).resolve().parent;P=D.parent/'r118c4q_full_gas_diffusion'
+sys.path.insert(0,str(D.parents[1]/'src'))
+from full_bianchi_hyrec.recoil.original_hyrec_native import K_B_EV_K
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  z=np.load(P/'DIFFUSION.npz');data=json.loads((P/'DIFFUSION.json').read_text());e=z['energy'];ids=np.r_[np.arange(40),np.arange(41,81)];rows=[];arrays={'energy':e}
  for x in data['rows']:
-  k=f"{x['step']}_{x['ratio']:g}";b=z[k+'_budget'][:,0];pi=np.exp(-(e-e[40])/(x['T']*8.617333262145e-5));pi[40]*=3;pi/=pi.sum()
+  k=f"{x['step']}_{x['ratio']:g}";b=z[k+'_budget'][:,0];pi=np.exp(-(e-e[40])/(x['T']*K_B_EV_K));pi[40]*=3;pi/=pi.sum()
   for width in [1,2,3,4]:
    edge=np.array([(i,j) for i in range(81) for j in range(i+1,min(81,i+width+1))]);M=np.zeros((81,len(edge)));M[edge[:,0],np.arange(len(edge))]=1;M[edge[:,1],np.arange(len(edge))]=1;M=M[ids]
    # Column scaling keeps each edge at the smaller incident budget.
