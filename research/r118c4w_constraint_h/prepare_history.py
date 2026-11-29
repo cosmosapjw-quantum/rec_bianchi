@@ -24,7 +24,7 @@ s=s.replace('d=(1-j/2)*y+j/2*yn;_,_,f,o=pair(c,*st,d[0],d[1]*3000);','d=(1-j/2)*
 # Newton preconditioner from prior gas derivative; fixed point thermal feedback accounted by actual residual.
 s=s.replace('DA[i-1]=dc;y=yn;ys.append(y.copy());','DA[i-1]=dc;y=yn;ys.append(y.copy());eh,eg,ea=hub(r,v[i],y,mode);hs.append(eh);hgeo.append(eg);hgas.append(ea);')
 s=s.replace('limiter_count=len(ls),state=(y/ep).tolist()','limiter_count=len(ls),state=(y/ep).tolist(),Hfrac=float(eh),Hshear=float(eg),Hgas=float(ea)')
-s=s.replace('out=dict(steps=N,eps=-ep,','out=dict(steps=N,mode=mode,max_Hfrac=float(np.max(abs(hs))),max_Hgas=float(np.max(abs(hgas))),eps=-ep,')
+s=s.replace('out=dict(steps=N,eps=-ep,','out=dict(steps=N,mode=mode,max_Hfrac=float(np.max(np.abs(hs))),max_Hgas=float(np.max(np.abs(hgas))),eps=-ep,')
 s=s.replace("scope='finite paired x,T, geometry and incident source coefficients, nonlinear small-variable root, fixed H and clocks; finite weak history, limiter branch linearization only if active'","scope='finite paired H,x,T,geometry and incident source coefficients; relative Hamiltonian closure with prescribed shear/coframe and rest of matter, not autonomous Einstein evolution; limiter response linearized on active branches'")
 s=s.replace("last_d=DA[i-1]/ep,limits=np.array(lims))","last_d=DA[i-1]/ep,limits=np.array(lims),Hfrac=np.array(hs),Hshear=np.array(hgeo),Hgas=np.array(hgas))")
 s=s.replace("last_d=DA[-1]/ep,limits=np.array(lims))","last_d=DA[-1]/ep,limits=np.array(lims),Hfrac=np.array(hs),Hshear=np.array(hgeo),Hgas=np.array(hgas))")

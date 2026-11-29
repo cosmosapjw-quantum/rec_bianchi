@@ -1,0 +1,23 @@
+step 128 paired [ 1.87721154e-09 -3.15166225e-11] seconds 11.658204879960977
+step 256 paired [ 9.22961119e-09 -3.15134704e-11] seconds 25.88510177191347
+step 384 paired [ 5.33594791e-09 -3.15708828e-11] seconds 44.478142058011144
+step 512 paired [ 4.64049175e-09 -3.15977108e-11] seconds 66.55986179900356
+step 640 paired [ 6.04455136e-09 -3.16170384e-11] seconds 90.53821141598746
+step 768 paired [ 8.19155454e-09 -3.16392511e-11] seconds 122.14785080193542
+step 896 paired [ 1.31206762e-08 -3.17013369e-11] seconds 182.36010821093805
+step 1024 paired [ 1.77365110e-08 -3.17592413e-11] seconds 232.14377219695598
+step 1152 paired [ 2.16285564e-08 -3.18121690e-11] seconds 278.07119382801466
+step 1280 paired [ 2.57495278e-08 -3.18689388e-11] seconds 327.43825041898526
+step 1408 paired [ 2.95022335e-08 -3.19271757e-11] seconds 376.6366489100037
+step 1536 paired [ 3.32360593e-08 -3.19786696e-11] seconds 400.13756985997315
+step 1664 paired [ 3.63702540e-08 -3.20406112e-11] seconds 419.0526645369828
+step 1773 paired [ 3.92507054e-08 -3.20878103e-11] seconds 434.72650215099566
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4w_constraint_h/history.py", line 68, in <module>
+    D=D/sys.argv[2];D.mkdir(exist_ok=False);main(int(sys.argv[1]),sys.argv[2])
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4w_constraint_h/history.py", line 63, in main
+    out=dict(steps=N,mode=mode,max_Hfrac=float(np.max(abs(hs))),max_Hgas=float(np.max(abs(hgas))),eps=-ep,seconds=time.monotonic()-t0,terminal=result[-1].tolist(),analytic_terminal=expected[-1].tolist(),max_gap=np.max(abs(result-expected),axis=0).tolist(),prior_paired_gap=np.max(abs(raw-expected),axis=0).tolist(),root_residual=maxres,min_positive=mipos,limiter_count=len(lims),active=act,checks=checks,baseline_sha=sha(ref),scope='finite paired H,x,T,geometry and incident source coefficients; relative Hamiltonian closure with prescribed shear/coframe and rest of matter, not autonomous Einstein evolution; limiter response linearized on active branches')
+                                                      ^^^^^^^
+TypeError: bad operand type for abs(): 'list'
+constraint_exit=1
