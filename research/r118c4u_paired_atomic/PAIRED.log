@@ -1,0 +1,40 @@
+step 128 paired [-6.85304227e-11  3.14061263e-14] seconds 16.017615067074075
+step 256 paired [6.55712752e-09 5.54800465e-14] seconds 35.34004804806318
+step 384 paired [1.86699934e-09 1.29909982e-14] seconds 58.90796987898648
+step 512 paired [-5.92912207e-11  3.71658195e-15] seconds 84.64638479007408
+step 640 paired [ 2.61283451e-11 -1.66005418e-17] seconds 111.7332571730949
+step 768 paired [ 1.32077686e-10 -3.41749537e-16] seconds 147.07940813200548
+step 896 paired [-5.66881993e-11 -8.40238801e-15] seconds 216.09462049102876
+step 1024 paired [-1.58292960e-10 -1.33926915e-14] seconds 270.0924481970724
+step 1152 paired [-2.77810970e-10 -1.82430116e-14] seconds 317.7727690930478
+step 1280 paired [-3.29956368e-10 -2.14831979e-14] seconds 377.58878689003177
+step 1408 paired [-4.21372528e-10 -2.69104372e-14] seconds 439.37232833204325
+step 1536 paired [-2.66335650e-10 -2.57504852e-14] seconds 467.05182405607775
+step 1664 paired [-4.96060944e-10 -3.47453119e-14] seconds 484.6959646100877
+step 1773 paired [-4.54123341e-10 -3.42636993e-14] seconds 500.0690511770081
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4u_paired_atomic/paired.py", line 100, in <module>
+    if __name__=='__main__':main(int(sys.argv[1]) if len(sys.argv)>1 else 1773)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4u_paired_atomic/paired.py", line 99, in main
+    np.savez_compressed(D/'PAIRED.npz',u=he[:N+1],dy=result,last=A[-1],last_d=DA[-1]/ep,limits=np.array(lims));(D/'PAIRED.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n');print(json.dumps(out,indent=2),flush=True)
+                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type longdouble is not JSON serializable
+paired_exit=1
