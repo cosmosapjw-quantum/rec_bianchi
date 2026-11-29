@@ -1,0 +1,23 @@
+physical 128 [0.1584791277303601, 1.0090860408722169] 0.9986463121703364
+physical 256 [0.15809571562929256, 1.0089429028483503] 0.9986463121703364
+physical 384 [0.15771229667695125, 1.0087757153164874] 0.9986463121703364
+physical 512 [0.15714174456114485, 1.0085015894679135] 0.9986463121703364
+physical 640 [0.15653959303663353, 1.0081914518769517] 0.9986463121703364
+physical 768 [0.15560605653342838, 1.0076863479714262] 0.9986463121703364
+physical 896 [0.15320565507843495, 1.0063192984900737] 0.9986463121703364
+physical 1024 [0.15089760168576846, 1.0049541037828182] 2.065730810377236e-09
+physical 1152 [0.14885659470576926, 1.003718494496671] 2.065730810377236e-09
+physical 1280 [0.14664920586442412, 1.0023568244109546] 2.065730810377236e-09
+physical 1408 [0.14453274922005085, 1.0010288488055585] 2.065730810377236e-09
+physical 1536 [0.1424824318991507, 0.9997225570606455] 2.065730810377236e-09
+physical 1664 [0.1404769068018717, 0.9984264539834382] 2.065730810377236e-09
+physical 1773 [0.13871874816690669, 0.997275494967897] 2.065730810377236e-09
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4y_physical_owner/absolute.py", line 114, in <module>
+    if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4y_physical_owner/absolute.py", line 110, in main
+    rows=np.array(ys);o=dict(kind=kind,steps=N,seconds=time.monotonic()-t0,root=root,matrix_residual=resmax,min_positive=mi,limits=len(lims),final=rows[-1].tolist(),graphs=g.stats,source_sha=sha(ref),thermal=np.array(thermal_rows).tolist(),energy_budget=np.array(energy_rows).tolist(),damped_calls=vig.calls,damped_refused=vig.refused,damped_width=vig.width,sigma_eff_m2=sig_eff,Cb=Cb,physical_sha=sha(D/'PHYSICAL.npz'),scope='physical-clock absolute retarded HyRec; finite gas+controlled reservoir energy exchange if reservoir case; frozen coefficients and linearly varying reference Tr; reduced geometry, not full autonomous spectral E-B')
+                                                                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^
+AttributeError: 'Moments' object has no attribute 'refused'
+absolute_exit=1
