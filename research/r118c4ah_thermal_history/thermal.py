@@ -1,11 +1,14 @@
 """Finite-capacity energy-exchange reservoir using exact pinned VigilODE damped moments."""
 from pathlib import Path
-import numpy as np,ctypes as ct,json,hashlib
+import numpy as np,ctypes as ct,json,hashlib,gzip
 D=Path(__file__).resolve().parent
 KB=1.380649e-23;EV=1.602176634e-19
 class Moments:
  def __init__(self):
-  v=json.loads((D/'SOURCE_ID.json').read_text());p=Path(v['abi_path']);assert hashlib.sha256(p.read_bytes()).hexdigest()==v['abi_sha'];self.l=ct.CDLL(str(p));self.l.probe_env.restype=ct.c_int;assert self.l.probe_env()==0
+  v=json.loads((D/'SOURCE_ID.json').read_text());p=Path(v['abi_path'])
+  if not p.exists():
+   arc=D.parent/'r118c4x_thomson_feedback/libvig.so.gz';raw=gzip.decompress(arc.read_bytes());assert hashlib.sha256(raw).hexdigest()==v['abi_sha'];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+  assert hashlib.sha256(p.read_bytes()).hexdigest()==v['abi_sha'];self.l=ct.CDLL(str(p));self.l.probe_env.restype=ct.c_int;assert self.l.probe_env()==0
   ptr=np.ctypeslib.ndpointer(dtype=np.float64,flags='C_CONTIGUOUS');self.l.moment.argtypes=[ct.c_double,ct.c_double,ct.c_size_t,ct.c_size_t,ptr];self.l.moment.restype=ct.c_int;self.calls=0;self.width=0.;self.refused=0
  def get(self,k,h,r):
   x=np.zeros(2);rc=self.l.moment(k,h,0,r,x);self.calls+=1;self.refused+=int(rc!=0);assert rc==0,(k,h,r)
