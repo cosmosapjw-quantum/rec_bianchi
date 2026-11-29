@@ -1,0 +1,3 @@
+# R118-C4Z proposed continuation
+
+Main: extend bounded source-owned Bianchi I gas/geometry closure to physical radiation spectrum and monopole energy/temperature consistency, evolve actual prehistory from common registry IC; distinguish absolute versus relative cosmological parameter normalization. Test wider domain and full initial-condition/time-refinement feedback, not repeat same short fixed-point test. Independent: controlled reservoir physical equation of state and energy budget across thermal branch transitions with variable heat capacity, then model-specific microphysical closure only if derived.
