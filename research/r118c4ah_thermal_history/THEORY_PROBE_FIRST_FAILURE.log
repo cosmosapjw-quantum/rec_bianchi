@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ah_thermal_history/theory_probe.py", line 6, in <module>
+    ctx=m.m0.context(128);z=np.load(Y/'physical_updated.npz');g=np.load(Y/'PHYSICAL2.npz');u=z['u'];y=z['y'];vig=Moments();mp.mp.dps=60;rows=[]
+                                                                                                                 ^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4y_physical_owner/thermal.py", line 8, in __init__
+    v=json.loads((D/'SOURCE_ID.json').read_text());p=Path(v['abi_path']);assert hashlib.sha256(p.read_bytes()).hexdigest()==v['abi_sha'];self.l=ct.CDLL(str(p));self.l.probe_env.restype=ct.c_int;assert self.l.probe_env()==0
+                                                                                               ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/r118c4y_vig_target/libc4x_vig_probe.so'
