@@ -1,0 +1,99 @@
+{
+  "source_sha": "2875d5c4a67fa6a1e699d70353828da13e588d2d630c87784307a8476212f11f",
+  "generated_sha": "ab4b546844cb7e4930794baed782994a195486df14dac3bf3e467ca57c8b8170",
+  "edits": [
+    {
+      "old": "ii=I+2;oo=np.setdiff1d(np.arange(313),ii)",
+      "new": "ii=np.r_[I+2,1];oo=np.setdiff1d(np.arange(313),ii)"
+    },
+    {
+      "old": "from capture_moments import stage_kinetic",
+      "new": "from capture_moments import stage_kinetic"
+    },
+    {
+      "old": "def affine_block(s,off,a,w,J,ms):",
+      "new": "def affine_block(s,off,a,w,J,ms):"
+    },
+    {
+      "old": " Aoo=A[np.ix_(oo,oo)];",
+      "new": " A[1,1]-=Lya;rhs[1]-=3*Lya*x1*ly[:,0]\n Aoo=A[np.ix_(oo,oo)];"
+    },
+    {
+      "old": "lu=splu(csc_matrix(Aoo/sc[:,None]));b=lu.solve(np.c_[rhs[oo],-Aoi*x1*FS]/sc[:,None])",
+      "new": "weights=np.r_[np.ones(8),3.];lu=splu(csc_matrix(Aoo/sc[:,None]));b=lu.solve(np.c_[rhs[oo],-Aoi*(x1*FS*weights)[None,:]]/sc[:,None])"
+    },
+    {
+      "old": "Z1=np.zeros((313,8));Z1[oo]=b[:,3:];Z1[ii]=np.eye(8)*x1*FS",
+      "new": "Z1=np.zeros((313,9));Z1[oo]=b[:,3:];Z1[ii]=np.diag(x1*FS*weights)"
+    },
+    {
+      "old": " F0=phys(Z0)[I,0]/s.H_s_inv;F1=phys(Z1)[I]*ms[0]/s.H_s_inv",
+      "new": " F0=np.r_[phys(Z0)[I,0],rhs[1,0]-A[1]@Z0[:,0]]/s.H_s_inv;F1=np.vstack([phys(Z1)[I],-A[1]@Z1])*ms[0]/s.H_s_inv"
+    },
+    {
+      "old": "out[:,:,I]=ms[:,None,None]*f[None,None,:]*FS",
+      "new": "out[:,:,I]=ms[:,None,None]*f[None,None,:8]*FS"
+    },
+    {
+      "old": "return o,float(gas[0]),err,phys(z)[I,0]/s.H_s_inv,r[:,0],v[:,0]",
+      "new": "src=np.r_[phys(z)[I,0],rhs[1,0]-A[1]@z[:,0]]/s.H_s_inv\n  cgap=float(abs(r[1,0]-3*x1*FS*f[8]*ms[0])/max(abs(r[1,0]),abs(3*x1*FS*f[8]*ms[0]),1e-300))\n  # Independently form the retained real 2p row directly from original snapshot minus native Ly-alpha escape/incoming.\n  csource=(ms[0]*s.sr[1]-(s.Trr[1]@r[:,0]+s.Trv[1]@v[:,0]-Lya*r[1,0]))/s.H_s_inv\n  assert cgap<1e-12 and abs(csource-src[8])<=1e-10*max(abs(csource),abs(src[8]),1e-300)\n  return o,float(gas[0]),err,src,r[:,0],v[:,0],cgap"
+    },
+    {
+      "old": "nu=np.load(R/'r118c4ab_owner_decomposition/OWNERS.npz')['nu'];E=ctx.tab.energy_eV",
+      "new": "nu=np.load(R/'r118c4ab_owner_decomposition/OWNERS.npz')['nu'];E=ctx.tab.energy_eV;nu_c=m0.nd.E21_EV*e/h;freq=np.r_[nu[I],nu_c]"
+    },
+    {
+      "old": "F0=np.zeros(8);F1=np.zeros((8,8))",
+      "new": "F0=np.zeros(9);F1=np.zeros((9,9))"
+    },
+    {
+      "old": "q=mask(Q,mode);off,s=build(q);",
+      "new": "q=mask(Q,'cut' if mode=='center_match_cut' else 'outer');off,s=build(q);"
+    },
+    {
+      "old": "P0=hats(x,(nu[I]-nu0)/d);",
+      "new": "P0=hats(x,(freq-nu0)/d);"
+    },
+    {
+      "old": "thled=[];interfaces=[];kinrows=[];",
+      "new": "thled=[];interfaces=[];kinrows=[];centerrows=[];"
+    },
+    {
+      "old": "O=0.;gf=0.;fs=0.;centre=0.;materr=0.;",
+      "new": "O=0.;gf=0.;fs=0.;centre=0.;materr=0.;cg=0.;"
+    },
+    {
+      "old": "o,gf0,err,fout,rv,vv=fin(f);O+=o;gf+=gf0;materr=max(materr,err);fs+=fout;centre+=rv[1]",
+      "new": "o,gf0,err,fout,rv,vv,cgap=fin(f);O+=o;gf+=gf0;materr=max(materr,err);fs+=fout;centre+=rv[1];cg=max(cg,cgap)"
+    },
+    {
+      "old": "return xnext-xx-dt*gf,(y,full,O,gf,fs,centre,materr,rr,C,Erow,pi,gg,ar,rate,d,bl,ix,at,ad,flux,F,f,th,inter,kin2*dt)",
+      "new": "dep=P0@F\n   nc=abs(math.fsum(dep)-math.fsum(F))/max(math.fsum(abs(F)),1e-300)\n   en=abs(math.fsum((nu0+d*x)*dep)-math.fsum(freq*F))/(nu0*max(math.fsum(abs(F)),1e-300))\n   assert max(nc,en)<1e-12\n   cr=np.array([F[8],f[8]*FS,centre,cg,nc,en,(nu_c-nu0)/d,dt*F[8]*h*nu_c/e])\n   return xnext-xx-dt*gf,(y,full,O,gf,fs,centre,materr,rr,C,Erow,pi,gg,ar,rate,d,bl,ix,at,ad,flux,F,f,th,inter,kin2*dt,cr)"
+    },
+    {
+      "old": "flux,F,f,th,inter,kin2=data",
+      "new": "flux,F,f,th,inter,kin2,cr=data"
+    },
+    {
+      "old": "interfaces.append(inter);kinrows.append(kin2)",
+      "new": "interfaces.append(inter);kinrows.append(kin2);centerrows.append(cr)"
+    },
+    {
+      "old": "name=f'{mode}_{n}_{original_N}_{thermal}_s{substeps}'",
+      "new": "name=f'{mode}_{n}_{original_N}_{thermal}_s{substeps}'"
+    },
+    {
+      "old": "interface=np.array(interfaces),kinetic=",
+      "new": "interface=np.array(interfaces),center=np.array(centerrows),kinetic="
+    },
+    {
+      "old": "scope='actual joint HII/thermal endpoint root and causal continuum/native feedback; prescribed geometry, scalar interior closure; finite Compton/adiabatic/recoil first law; kinetic energy provider explicitly identified by mode; atomic binding source omitted' if liveT else 'original C4AG prescribed-temperature HII root with spectral/time refinement'",
+      "new": "scope='conditional quasi-steady 2p departure matching to continuum at actual native Lyalpha frequency; removes native Lyalpha Sobolev escape+incident pair; prescribed T and geometry; scalar Wien reference, no autonomous or polarized claim'"
+    },
+    {
+      "old": " if liveT and len(thled):",
+      "new": " if len(centerrows):\n  crr=np.array(centerrows);res.update(center_photon_number=float(np.diff(he[:len(L)+1])@crr[:,0]),center_photon_energy_eV_H=float(crr[:,7].sum()),center_mode_offset_min=float(crr[:,6].min()),center_mode_offset_max=float(crr[:,6].max()),center_match_max=float(crr[:,3].max()),hat_number_max=float(crr[:,4].max()),hat_energy_max=float(crr[:,5].max()))\n if liveT and len(thled):"
+    }
+  ],
+  "center_frequency": "E21_EV*e/h, not BASS nu_abs"
+}
