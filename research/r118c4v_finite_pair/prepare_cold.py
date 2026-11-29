@@ -21,4 +21,5 @@ s=s[:a]+'''    # Exact affine nearest-edge completion from one non-nearest condu
     assert np.min(g)>=0 and np.max(abs(M@g/b-1))<1e-10
 '''+s[b:]
 s=s.replace("scope='128-step actual retarded owner with dynamical thermal midpoint and explicit external cold-bath cooling rate eta*Compton, eta ramps 1.5 to .3; not autonomous cosmological prediction'","scope='128-step cold-bath thermal owner with adaptive floor and exact affine nearest completion, fallback LP; not autonomous physical cosmology'")
+s=s.replace("branch='native'\n  except FloatingPointError:","branch='native'\n   if kind=='wide' and np.max(abs(self.M[1]@g/b-1))>1e-12:raise FloatingPointError('native clipping exceeds exact budget tolerance')\n  except FloatingPointError:")
 (D/'cold.py').write_text(s)

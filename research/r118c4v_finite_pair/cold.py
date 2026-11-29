@@ -26,6 +26,7 @@ class Graph:
   pi=np.exp(-(self.e-self.e[40])/(T*nd.K_B_EV_K));pi[40]*=3;pi/=pi.sum();b=pi[self.ids]*(nd.E21_EV**2*2*T*nd.K_B_EV_K/nd.M_H_EV_C2)*self.tab[100:180,1]
   try:
    rates=nd.populate_original_hyrec_diffusion(self.tab,T);net=nd.build_native_diffusion_network(rates);perm=np.r_[np.arange(40),80,np.arange(40,80)];Q=net.generator_s_inv[np.ix_(perm,perm)];width=1;edge=self.edges[1];ii,jj=edge.T;g=Q[jj,ii]*pi[ii]*(self.e[jj]-self.e[ii])**2;branch='native'
+   if kind=='wide' and np.max(abs(self.M[1]@g/b-1))>1e-12:raise FloatingPointError('native clipping exceeds exact budget tolerance')
   except FloatingPointError:
    width=2 if kind=='wide' else 1;edge=self.edges[width];M=self.M[width];scale=np.array([min(b[M[:,j]>0]) for j in range(len(edge))]);A=M*scale[None,:]/b[:,None]
    if width==2:

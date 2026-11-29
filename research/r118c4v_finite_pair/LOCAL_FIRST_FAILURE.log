@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4v_finite_pair/local.py", line 27, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4v_finite_pair/local.py", line 17, in main
+    s1,_,_=c.snap(u,x+dx,T+dT,c.zero);F1,O1=native(s1,a1,w1,I+dI);r.update(gas_abs=abs(dF-(F1-F0)),gas_rel=abs(dF-(F1-F0))/max(abs(dF),1e-300),out_rel=rel(dO,O1-O0))
+                                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4v_finite_pair/local.py", line 6, in native
+    f,o,_=p.step(s,a,np.zeros_like(I[0]),w);jr=JumpResponse(s,a,w);F=[];O=[]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c3f_directional_history/canonical_history.py", line 44, in step
+    if min(a)<=0 or abs(w.sum()-1)>1e-8:raise ValueError("angular quadrature")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: angular quadrature
+local_exit=1

@@ -3,7 +3,7 @@ from finite import *
 def main():
  c=context(128);ref=P/'r118c4h_goal_adjoint/goal_q3_128_-0.5.npz';z=np.load(ref);he=z['he'];c.v=np.stack([np.interp(he,c.he,c.v[:,j]) for j in range(c.v.shape[1])],axis=1);c.he=he;M=Map(c,-.5);v=np.load(P/'r118c4t_paired_wide/FULL_FD_0.npz')['y'];inc=np.load(P/'r118c4q_full_gas_diffusion/COMPOSED.npz')['last'][:,:,0][:,c.src];I=np.stack([inc,inc*.5,inc/3]);ms=np.array([1.,.5,1/3]);rows=[];arr={}
  def native(s,a,w,I):
-  f,o,_=p.step(s,a,np.zeros_like(I[0]),w);jr=JumpResponse(s,a,w);F=[];O=[]
+  w=w/w.sum();f,o,_=p.step(s,a,np.zeros_like(I[0]),w);jr=JumpResponse(s,a,w);F=[];O=[]
   for k in range(3):
    b,c0,g=jr.apply(I[k]);O.append(ms[k]*o+b+c0);F.append(ms[k]*f.dxHII_dln_a+g)
   return F[0],np.array(O)

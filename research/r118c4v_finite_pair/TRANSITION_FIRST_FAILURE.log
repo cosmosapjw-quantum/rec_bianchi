@@ -1,0 +1,11 @@
+{"eps": 0.001, "T": 1317.2307582730164, "branch": "width2_affine", "budget": 2.220446049250313e-16, "long_fraction": 2.58333696800039e-08, "active_long_edges": 1, "generator_gap": 0.0010001373784357564, "drift_gap": 0.0010006251434839907, "fourth_gap": 6.784726863797329e-05}
+{"eps": 1e-05, "T": 1318.536122087521, "branch": "width2_affine", "budget": 2.220446049250313e-16, "long_fraction": 2.794809727001699e-10, "active_long_edges": 1, "generator_gap": 1.0001443710730053e-05, "drift_gap": 1.0006222523814327e-05, "fourth_gap": 7.348911744518699e-07}
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4v_finite_pair/transition.py", line 18, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4v_finite_pair/transition.py", line 14, in main
+    t=T*(1-eps);Q,stat=G.graph(t,'wide');d,f,g=moments(t,Q);row=dict(eps=eps,T=t,branch=stat['branch'],budget=stat['budget'],long_fraction=stat['long_fraction'],active_long_edges=stat['active_long_edges'],generator_gap=rel(Q,ref),drift_gap=rel(d,dr),fourth_gap=rel(f,fo));assert row['budget']<1e-10;rows.append(row);a[f'{eps:g}']=Q;print(json.dumps(row),flush=True)
+                                                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^
+AssertionError
+transition_exit=1
