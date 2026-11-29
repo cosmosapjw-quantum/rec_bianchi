@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aj_return_center/center.py", line 184, in run
+    z=brentq(lambda x:trial(x)[0],lo,hi,xtol=5e-15,rtol=1e-14);res,data=trial(z);tsol=float(gas[i,1])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 846, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 94, in f_raise
+    fx = f(x, *args)
+         ^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aj_return_center/center.py", line 184, in <lambda>
+    z=brentq(lambda x:trial(x)[0],lo,hi,xtol=5e-15,rtol=1e-14);res,data=trial(z);tsol=float(gas[i,1])
+                      ^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aj_return_center/center.py", line 137, in trial
+    o,gf0,err,fout,rv,vv,cgap=fin(f);O+=o;gf+=gf0;materr=max(materr,err);fs+=fout;centre+=rv[1];cg=max(cg,cgap)
+                              ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aj_return_center/center.py", line 65, in end
+    assert cgap<1e-12 and abs(csource-src[8])<=1e-10*max(abs(csource),abs(src[8]),1e-300)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+ROOT_OR_DOMAIN_REFUSED 27 AssertionError()
+{'mode': 'center_match_cut', 'n': 4, 'requested': 128, 'kind': 'event', 'status': 'ROOT_OR_DOMAIN_REFUSED', 'steps': 26, 'root_defect': 1.3615207594165624e-17, 'matrix_residual': 1.1827434208407488e-14, 'min_positive': 0.9986454217766967, 'min_scaled_stock': 0.6491677287282543, 'limiter_count': 0, 'seconds': 3.863404102041386, 'history_sha': 'a088fba17878be56967674f045496f7d615dfca16c22b9b8839405ae0fa6758c', 'geometry_sha': '77e68a9e5d5b318869d8d3f24159a5cb7d2e7d83a62f6f475880e6fa82c3f2be', 'owner_sha': 'd3d2a5cbd365beb18e98658106715943aed3cbe59ac95b59b6515c226ea1fca0', 'scale_photons_H': np.float64(1.2659688431915606e-08), 'scope': 'conditional quasi-steady 2p departure matching to continuum at actual native Lyalpha frequency; removes native Lyalpha Sobolev escape+incident pair; prescribed T and geometry; scalar Wien reference, no autonomous or polarized claim', 'recoil_eV_H': 8.441491362424661e-08, 'direct_recoil_eV_H': 8.441491362931224e-08, 'net_atom_photons_H': 0.00026432338527305224, 'net_boundary_photons_H': -1.203630890696817e-06, 'terminal_departure_photons_H': 0.00026311975438235544, 'number_ledger': 4.579841841249463e-15, 'energy_ledger': 2.0102537862410047e-10, 'gas_change_from_owner': -0.0004005129794510785, 'energy_row_gross': 3.5503925699240056e-10, 'final_x': 0.15943132423490172, 'donor_final_x': 0.15929102667097958, 'delta_x': 0.00014029756392214265, 'thermal_mode': 'fixed', 'kinetic_energy_provider': 'none', 'substeps': 1, 'original_requested': 128, 'final_T_K': 3027.7920263778437, 'donor_final_T_K': 3027.7920263778437, 'code_sha': '83c4cb71b7b8a5a03c75c253a803877337ecd4c662cacc27c422b7dfd25810dc', 'event_graph_sha': '0761f630f439272c5a917ed1440e93e011e93d28c8ecd275f53a4ea8b0707517', 'thermal_code_sha': '9261c1265536ebf5cc4da4823ff689ea9dcd43c9cc92ea8d7f9cf60a99f3c85d', 'abi_sha': '505f3463d0831a3b7f129ddb7ea7f35c801b897eb3b5fd191d8f1a6871633a9f', 'center_photon_number': 0.0002112934377907708, 'center_photon_energy_eV_H': 0.002154921459151655, 'center_mode_offset_min': -0.5048317310541511, 'center_mode_offset_max': -0.5048149986979472, 'center_match_max': 2.6264507322739063e-16, 'hat_number_max': 2.0035774246628838e-16, 'hat_energy_max': 1.9009908066750808e-16}
+exit=0
