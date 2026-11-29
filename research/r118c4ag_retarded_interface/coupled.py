@@ -42,7 +42,7 @@ def affine_block(s,off,a,w,J,ms):
   z=Z0+Z1@f[:,None]*ms[None,:];r=z[:2];v=z[2:]
   err=float(np.max(abs((A@z-rhs)[oo]))/max(np.max(abs(rhs)),np.max(abs(A@z)),1e-300))
   eq=np.divide(-(s.Tvr.T@r+off@v),x1*gamma[:,None],out=np.zeros_like(v),where=gamma[:,None]>0)
-  out=J[:,:,:311]+(eq.T[:,None,:]-J[:,:,:311])*tr[None,:,:];out[:,:,s.Dtau<=1e-30]=J[:,:,s.Dtau<=1e-30]
+  out=J[:,:,:311]+(eq.T[:,None,:]-J[:,:,:311])*tr[None,:,:];out[:,:,s.Dtau<=1e-30]=J[:,:,:311][:,:,s.Dtau<=1e-30]
   # The continuum interior outgoing closure: scalar local departure represented
   # by the same weak temporal moments. Outside retains native escape.
   out[:,:,I]=ms[:,None,None]*f[None,None,:]*FS

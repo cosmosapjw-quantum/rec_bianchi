@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ag_retarded_interface/coupled.py", line 126, in <module>
+    if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ag_retarded_interface/coupled.py", line 112, in run
+    o,gf0,err,fout,rv,vv=fin(f);O+=o;gf+=gf0;matrix=max(matrix,err);fs+=fout;centre+=rv[1]
+                         ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ag_retarded_interface/coupled.py", line 45, in end
+    out=J[:,:,:311]+(eq.T[:,None,:]-J[:,:,:311])*tr[None,:,:];out[:,:,s.Dtau<=1e-30]=J[:,:,s.Dtau<=1e-30]
+                                                                                     ~^^^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 2; size of axis is 313 but size of corresponding boolean axis is 311
+exit=1
