@@ -17,7 +17,7 @@ def main():
  start=time.monotonic();ctx=o.m0.context(128);z=np.load(Y/'physical_updated.npz');geo=np.load(Y/'PHYSICAL2.npz');he=z['u'];N=len(he)-1
  ctx.v=np.stack([np.interp(he,ctx.he,ctx.v[:,j]) for j in range(ctx.v.shape[1])],axis=1);ctx.he=he
  sh=CubicSpline(he,geo['base_S'],axis=0);c1=copy(ctx);c1.clock=SimpleNamespace(S=lambda u:-.5*ctx.clock.S(u) if u<he[0] else sh(u));m=o.m0.Map(c1,1.)
- rays=np.array([0,ctx.nr//2,ctx.nr-1]);channels=np.array([0,100,136,140,143,179,310,312]);sources=np.unique(ctx.src[channels]);srccol=np.searchsorted(sources,ctx.src[channels]);nr=len(rays);nc=len(channels);ns=len(sources)
+ rays=np.array([0,ctx.nr//2,ctx.nr-1]);channels=np.array([0,100,136,140,143,179,270,310,312]);sources=np.unique(ctx.src[channels]);srccol=np.searchsorted(sources,ctx.src[channels]);nr=len(rays);nc=len(channels);ns=len(sources)
  targets=np.unique(np.r_[np.arange(1,N+1,37),[2,128,512,886,887,1329,N]]);gl,gw=leggauss(5);rr=[];cc=[];vv=[];events=0;minlag=N;row_unit=5*nr*nc
  def ev(fs,a):return np.stack([fs[k](a[j]) for j,k in enumerate(rays)])
  def delay(u):
