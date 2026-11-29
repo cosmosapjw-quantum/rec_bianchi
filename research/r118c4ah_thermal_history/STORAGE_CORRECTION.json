@@ -1,0 +1,11 @@
+{
+  "classification": "packaging/preservation claim error",
+  "previous_claim": "CHECKPOINT_UNIQUE.npz was pushed in C9",
+  "observed": "absent from C9 tree; excluded by scope ignore pattern",
+  "ignore_evidence": "research/r118c4ah_thermal_history/.gitignore:1:CHECKPOINT_*.npz\tresearch/r118c4ah_thermal_history/CHECKPOINT_UNIQUE.npz",
+  "root_guard": "stopped before deletion",
+  "correction": "rename to PRESERVED_COEFFICIENTS.npz and include in C10; untrack redundant checkpoints without deleting local bytes before push, then root verifies Git blob/remote before cleanup",
+  "sha256": "8c4619570a5d7bb4ddb00730167efdf0963f6f3ee791e68e448647860d28b49d",
+  "bytes": 1052732,
+  "physics_outputs_changed": false
+}

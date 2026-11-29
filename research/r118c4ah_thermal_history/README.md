@@ -27,7 +27,7 @@ n=2 and4 have71and141continuum nodes. Five runs cover all1773 donor intervals; t
 
 ## Separate research result
 
-HISTORY_ADJOINT.json audits the actual fixed-geometry Map.mom3 event rule on55targets spanning the1773-cell clock,3rays,9incoming channels and all7source coefficient orders, including a duplicate source mapping. The sparse map is7425×297864 with81710nonzeros. Forward comparison against unchanged mom3 gives2.41095e−16relative error; reverse dot-product defect is1.85703e−17gross. It is a history suboperator transpose; nonlinear gas, moving geometry and active limiter derivatives are separate obligations.
+HISTORY_ADJOINT.json audits the actual fixed-geometry Map.mom3 event rule on55targets spanning the1773-cell clock,3rays,9incoming channels and all7source coefficient orders, including the nonmonotonic Lyman source mapping. The sparse map is7425×335097 with81710nonzeros. Forward comparison against unchanged mom3 gives2.41095e−16relative error; reverse dot-product defect is1.85703e−17gross. It is a history suboperator transpose; nonlinear gas, moving geometry and active limiter derivatives are separate obligations.
 
 ## Validation and reproduction
 
@@ -44,3 +44,7 @@ python3 research/r118c4ah_thermal_history/analyze.py
 ```
 
 BASS source inputs are the exact recorded sibling checkout files, not synthesized replacements. The current selected cycle ends after C10; NEXT.md records the next original-node work without executing it.
+
+## Publication and cleanup
+
+C10 includes PRESERVED_COEFFICIENTS.npz and the exact checkpoint payload-preservation map. Root verifies its pushed Git blob before subsequent cleanup; final external receipts record actual deletion and all60project stages. DOC_CORRECTION.json and STORAGE_CORRECTION.json preserve the source-count and ignored-archive corrections. The original node remains partial.
