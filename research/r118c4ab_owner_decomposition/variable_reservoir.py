@@ -11,9 +11,10 @@ from types import SimpleNamespace
 from dataclasses import replace
 D=Path(__file__).resolve().parent;P=D.parent;Y=P/'r118c4aa_physical_packet';H=Path.home()
 sys.path.insert(0,str(Y))
-import retarded as r
+import importlib.util
+spec=importlib.util.spec_from_file_location("c4aa_retarded",Y/"retarded.py");r=importlib.util.module_from_spec(spec);sys.modules[spec.name]=r;spec.loader.exec_module(r)
 import thermal as th
-from retarded import context,p,Map,L,mass,reconstruct,Graph,affine,populate
+context,p,Map,L,mass,reconstruct,Graph,affine,populate=(getattr(r,n) for n in ("context","p","Map","L","mass","reconstruct","Graph","affine","populate"))
 from thermal import KB,EV
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def setup():
