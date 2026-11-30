@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np,math,json,hashlib,time,sys
 from scipy.constants import h,k,c,e
-D=Path(__file__).resolve().parent;P=D.parent/'r118c4ao_event_nodes';Q=D.parent/'r118c4ap_adaptive_moments';sys.path.insert(0,str(D.parent/'r118c4ar_driven_reduction'));from driven import clock,endpoint_lift,guard,solve2
+D=Path(__file__).resolve().parent;P=D.parent/'r118c4ao_event_nodes';PARTS=D.parent/'r118c4ap_adaptive_moments';sys.path.insert(0,str(D.parent/'r118c4ar_driven_reduction'));from driven import clock,endpoint_lift,guard,solve2
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(p,v):p.write_text(json.dumps(v,indent=2,allow_nan=False)+'\n')
 def coeff(C,p,act,x,y):
@@ -47,7 +47,7 @@ def main():
   for i in range(128):
    C=mat(i,[0,63,127]);d,b,K,q=coeff(C,Pi[i,:m],aa[i],x,y);co.append([d,b/scale,K,q/scale])
   v,l=integrate_full(co);sparse.append(dict(knots=len(ids),indices=ids.tolist(),activity_relative=float(np.linalg.norm(aa-act[:,m:])/np.linalg.norm(act[:,m:])),recoil_eV_H=float(l[-1,4]*ep*scale),relative_recoil=float(abs(l[-1,4]-ledger[-1,4])/max(abs(ledger[-1,4]),1e-300)),stock_L1=float(abs(v-ref).sum())));out[f'sparse{count}_ledger']=l;out[f'sparse{count}_final']=v
- parts=json.loads((Q/'PARTITIONS.json').read_text());rows=[]
+ parts=json.loads((PARTS/'PARTITIONS.json').read_text());rows=[]
  for name in ['uniform78','adaptive156','uniform156']:
   groups=[np.array(a) for a in parts[name]['groups'] if a[0]<m]
   H0,A0,G0,X=lift(x,groups,Pi[63,:m]/scale)
