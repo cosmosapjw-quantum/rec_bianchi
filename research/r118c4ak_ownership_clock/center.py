@@ -144,7 +144,7 @@ def run(mode,n,N,kind,thermal="fixed",substeps=1):
     cen=np.zeros_like(dif);cen[40,:]=dif[40,:];cen[:,40]=dif[:,40];ext=dif-cen
     for k0,M0 in enumerate([cen,ext]):
      np.fill_diagonal(M0,-M0.sum(0));cur=M0@vv0/s.H_s_inv
-     inter[k0,0]+=cur[iv].sum();inter[k0,1]+=cur.sum()-cur[iv].sum();inter[k0,2]+=np.sum(abs(cur));ener=float(E_native@cur);ii0,jj0=np.triu_indices(81,1);ef=(E_native[ii0]-E_native[jj0])*(M0[ii0,jj0]*vv0[jj0]-M0[jj0,ii0]*vv0[ii0])/s.H_s_inv;edge=math.fsum(ef);gross=math.fsum(abs(ef));assert abs(ener-edge)<1e-9*max(gross,1e-300),('pair_energy',ener,edge,gross);inter[k0,3]+=ener;inter[k0,4]+=gross;inter[k0,5]+=abs(ener-edge)
+     inter[k0,0]+=cur[iv].sum();inter[k0,1]+=cur.sum()-cur[iv].sum();inter[k0,2]+=np.sum(abs(cur));ld=np.longdouble;offld=M0.astype(ld);np.fill_diagonal(offld,0);vld=vv0.astype(ld);eld=E_native.astype(ld)-ld(E_native[40]);pair_rate=offld*vld[None,:]/ld(s.H_s_inv);curld=pair_rate.sum(1,dtype=ld)-pair_rate.sum(0,dtype=ld);ener=float((eld*curld).sum(dtype=ld));ii0,jj0=np.triu_indices(81,1);ef=(eld[ii0]-eld[jj0])*(pair_rate[ii0,jj0]-pair_rate[jj0,ii0]);edge=float(ef.sum(dtype=ld));gross=float(abs(ef).sum(dtype=ld));assert abs(ener-edge)<1e-9*max(gross,1e-300),('pair_energy',ener,edge,gross);inter[k0,3]+=ener;inter[k0,4]+=gross;inter[k0,5]+=abs(ener-edge)
    rr=rel(F,fs);assert rr<1e-6 and materr<1e-8
    th=np.zeros(8)
    if liveT:

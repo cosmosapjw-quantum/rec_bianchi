@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ak_ownership_clock/center.py", line 211, in <module>
+    if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),'event',sys.argv[4],int(sys.argv[5]) if len(sys.argv)>5 else 1)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ak_ownership_clock/center.py", line 195, in run
+    ec=dt*.5*np.sum((x[:,None]-x[None,:])*flux);direct=-dt*math.fsum(Erow*((ar+y/pi)-(ar+y/pi)[ix]));dn=math.fsum(y-old);na=dt*math.fsum(at);nb=dt*(bl-rate[0]*y[0]);nr=abs(dn-na-nb)/max(abs(na)+abs(nb)+np.sum(abs(y-old)),1e-300)
+                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
