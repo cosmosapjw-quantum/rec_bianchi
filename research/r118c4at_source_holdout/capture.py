@@ -24,7 +24,7 @@ ns={'__file__':str(p),'__name__':'capture_late_replay','OUT':D};exec(compile(s,s
 ns['run']('center_match_geo',16,1024,'event_joint','fixed',1)
 a=np.load(D/'REPLAY.npz');b=np.load(P/'center_match_geo_event_joint_16_1773_fixed_s1.npz');z=np.load(D/'CAPTURE.npz')
 assert len(z['clock'])==128 and np.array_equal(a['u'],b['u'][:1025]) and np.array_equal(z['clock'][:,0],a['u'][897:1025])
-keys=['gas_x','gas_T','dy','ledger','source','center'];parity={k:np.array_equal(a[k],b[k][:len(a[k])]) for k in keys};assert all(parity.values()),parity
+keys=['gas_x','gas_T','dy','ledger','source','center'];parity={k:(a[k].dtype.str==b[k].dtype.str and a[k].shape==b[k][:len(a[k])].shape and a[k].tobytes(order='C')==b[k][:len(a[k])].tobytes(order='C')) for k in keys};assert all(parity.values()),parity
 assert np.all(z['occupation']>0) and np.max(abs(np.einsum('tr,trf->tf',z['weights'],z['rays'])-z['occupation']))<1e-20
 assert sha(D/'FROZEN_TRAINING.json')==frozen
 out=dict(scope='actual native C4AL accepted endpoints897--1024; prescribed original T and geometry; physical outgoing occupancy; no virtual stock substitution',replayed_steps=1024,captured_steps=[897,1024],source_code_sha=sha(p),archive_sha=sha(P/'center_match_geo_event_joint_16_1773_fixed_s1.npz'),replay_sha=sha(D/'REPLAY.npz'),capture_sha=sha(D/'CAPTURE.npz'),frozen_training_sha=frozen,byte_parity=parity,clock_first=z['clock'][0].tolist(),clock_last=z['clock'][-1].tolist())
