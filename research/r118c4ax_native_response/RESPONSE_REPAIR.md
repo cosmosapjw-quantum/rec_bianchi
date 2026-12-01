@@ -1,0 +1,1 @@
+First native affine_block probe refused before response calculation: J has 311 virtual + 2 incident Lyman channels, while O has 311 virtual + 3 emitted Lyman channels. Correct J shape 314 to 313, retain first script/log. No source equations or tolerances changed.

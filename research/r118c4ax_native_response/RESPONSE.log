@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ax_native_response/response.py", line 109, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4ax_native_response/response.py", line 43, in main
+    F0,F1,end,Z0,Z1,A,rhs=z0.affine_block(ss,off,a,w,J,ms)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4al_geometric_owner/center.py", line 59, in affine_block
+    Lya=m0.fs.LYA_FACT_CM3*s.H_s_inv/(s.nH_cgs*x1);ly=np.einsum('i,i,kij->kj',w,a,J[:,:,311:]);br=ms[:,None]*s.sr[None,:]+3*Lya*x1*ly[:,::-1]*np.array([1.664786871919931,1.])
+                                                                                                                          ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,3) (2,) 

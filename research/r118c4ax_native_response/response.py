@@ -39,7 +39,7 @@ def main():
   a,w=m.state(u);w=w/w.sum();assert np.max(abs(w-cap['weights'][j]))<1e-12
   Q,_=G.graph(T,'wide');q,inside=z0.geo_mask(Q,E_native,nu0,coef*np.sqrt(T),hist['x'][0],hist['x'][-1])
   off,ss=m0.populate(replace(ctx.model,H=Hc),z=np.expm1(-u),xHII=x,xe=x,Tm_K=T,incoming_virtual=ctx.zero[:311],incoming_lyman=ctx.zero[311:],Q=q)
-  ms=m0.mass[:,1];mm=float(ms[0]);J=np.zeros((3,len(a),314))
+  ms=m0.mass[:,1];mm=float(ms[0]);J=np.zeros((3,len(a),313))
   F0,F1,end,Z0,Z1,A,rhs=z0.affine_block(ss,off,a,w,J,ms)
   assert Z1.shape==(313,9) and A.shape==(313,313) and len(oo)==304
   Aoo=A[np.ix_(oo,oo)];scale=np.max(abs(Aoo),axis=1);assert np.all(scale>0)
