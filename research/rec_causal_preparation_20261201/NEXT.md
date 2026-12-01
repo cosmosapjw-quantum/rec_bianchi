@@ -1,0 +1,8 @@
+# Next bounded continuation
+
+1. Extend the physical graph family and initial history beyond max retarded delay (0.0303034 in ln(a) at current window), with independent earlier gas preparation and actual transport; compare multiple start epochs at the same receiving state. Do not use a stationary witness as initial history. Require measurable start-epoch convergence of stock and incoming occupation, same normalization and geometry identity.
+2. Establish higher-shell convergence (including numerical stability of large-n Coulomb integrals and detailed balance) of successful alpha, K, inverse beta, R and failed-return q. Compare inside the overlap to canonical tabulated data before authorizing any replacement; then extend both sides of r=1 with a documented physical range. Keep finite-model and canonical lanes separate.
+3. Jointly refine time and live n=8/n=16 transport, angular discretization and initial transient. Compare the same state/clock, preserve refusals, quantify error instead of declaring convergence from endpoints alone.
+4. Extend the reverse to the retarded history write/read operator and active support; verify transpose and FD for windows that actually cross the delay. Establish covariant total energy-momentum ownership, including nonthermal bath where required, before autonomous Bianchi feedback or original-node admission.
+
+Stop/claim gate: original failure is not closed by accepting a truncated atom or changing a bound; no admission until required canonical/full-model physical closure and matched convergence checks are demonstrated. Keep prior canonical refusal, finite-level constructive witness and incomplete obligations separately.
