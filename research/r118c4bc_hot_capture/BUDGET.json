@@ -1,0 +1,88 @@
+{
+  "scope": "Actual step1 thermal upper-domain boundary and conditional capture multiplier; no physical calibration, no global no-go or uniqueness claim.",
+  "boundary": {
+    "scope": "Actual step1 thermal upper-domain boundary and conditional capture multiplier; no physical calibration, no global no-go or uniqueness claim.",
+    "source_sha": "bc636bd241105b427b122cdb4cb9a21e2e06c1349475227c96722c4618998930",
+    "initial_T_K": 3028.00076875172,
+    "upper_T_K": 3028.0224723435495,
+    "gas_x_at_upper": 0.15972669463007982,
+    "zero_owner_Rtheta": -6.496998088145745e-05,
+    "capture_Rtheta": -3.294923467511701e-05,
+    "zero_owner_energy": -3.127808778015376e-05,
+    "capture_energy": -1.586254206140711e-05,
+    "kinetic_at_upper": -1.75932060235732e-05,
+    "upper_boundary_eta": 2.0289964656911317,
+    "upper_boundary_eta_residual": -2.220446049250313e-16,
+    "analytic_Rtheta_eta": 3.202074620621771e-05,
+    "required_additional_owned_energy_eV_H": -1.8103346818432754e-05,
+    "test_eta": 2.272476041574068,
+    "test_x": 0.15972669460276862,
+    "test_T_K": 3027.9990843282153,
+    "checks": [
+      {
+        "stencil": 1e-07,
+        "J": [
+          [
+            1.000691673418055,
+            -5.205222754559036e-05
+          ],
+          [
+            0.7128454104776694,
+            1.0000138139787396
+          ]
+        ],
+        "R_eta": [
+          0.0,
+          3.202045628647454e-05
+        ],
+        "derivative": [
+          -1.665499273407492e-09,
+          -3.201882673556955e-05
+        ],
+        "condition": 2.0102463426975103
+      },
+      {
+        "stencil": 5e-08,
+        "J": [
+          [
+            1.0006916734135827,
+            -5.205223405080339e-05
+          ],
+          [
+            0.7128454093674463,
+            1.0000138095378475
+          ]
+        ],
+        "R_eta": [
+          0.0,
+          3.202045628647454e-05
+        ],
+        "derivative": [
+          -1.6654994889485621e-09,
+          -3.201882687760795e-05
+        ],
+        "condition": 2.0102463435873754
+      }
+    ],
+    "finite_differences": [
+      {
+        "eps": 0.001,
+        "derivative": [
+          -1.6655010703914286e-09,
+          -3.2018826701118996e-05
+        ],
+        "relative": 5.512258023111235e-09
+      },
+      {
+        "eps": 0.00025,
+        "derivative": [
+          -1.6655010703914286e-09,
+          -3.2018827589297416e-05
+        ],
+        "relative": 2.222727310681831e-08
+      }
+    ]
+  },
+  "max_tangent_relative": 2.222727310681831e-08,
+  "physical_multiplier_admitted": false
+}
