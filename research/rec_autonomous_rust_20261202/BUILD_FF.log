@@ -1,0 +1,22 @@
+   Compiling rec_microphysics v0.1.1 (/home/cosmosapjw/worktrees/rec-autonomous-rust-20261202/rust/rec_microphysics)
+warning: fields `trv`, `rr`, `sr`, and `a0` are never read
+   --> src/rec_integrated/autonomous/atom.rs:177:5
+    |
+172 | pub struct Stage {
+    |            ----- fields in this struct
+...
+177 |     trv: Vec<[f64; 2]>,
+    |     ^^^
+...
+182 |     rr: [f64; 4],
+    |     ^^
+183 |     sr: [f64; 2],
+    |     ^^
+...
+188 |     a0: Vec<f64>,
+    |     ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rec_microphysics` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 12.75s

@@ -182,6 +182,9 @@ impl Graph {
             16 => include_bytes!("../../data/rec_integrated/graphs16.bin").as_slice(),
             _ => return Err("mesh".into()),
         };
+        Self::from_binary(raw, group)
+    }
+    pub(crate) fn from_binary(raw: &[u8], group: usize) -> Result<Self, String> {
         let mut f = Reader::new(raw);
         let m = f.get() as usize;
         let n = f.get() as usize;

@@ -1,0 +1,32 @@
+warning: field `weights` is never read
+  --> src/rec_integrated/autonomous/mod.rs:61:5
+   |
+44 | struct Inputs {
+   |        ------ field in this struct
+...
+61 |     weights: Vec<f64>,
+   |     ^^^^^^^
+   |
+   = note: `Inputs` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `trv`, `rr`, `sr`, and `a0` are never read
+   --> src/rec_integrated/autonomous/atom.rs:165:5
+    |
+160 | pub struct Stage {
+    |            ----- fields in this struct
+...
+165 |     trv: Vec<[f64; 2]>,
+    |     ^^^
+...
+170 |     rr: [f64; 4],
+    |     ^^
+171 |     sr: [f64; 2],
+    |     ^^
+...
+176 |     a0: Vec<f64>,
+    |     ^^
+
+warning: `rec_microphysics` (lib) generated 2 warnings
+   Compiling rec_microphysics v0.1.1 (/home/cosmosapjw/worktrees/rec-autonomous-rust-20261202/rust/rec_microphysics)
+    Finished `release` profile [optimized] target(s) in 0.31s
