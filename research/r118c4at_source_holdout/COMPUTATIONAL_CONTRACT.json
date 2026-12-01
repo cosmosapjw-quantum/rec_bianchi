@@ -1,0 +1,50 @@
+{
+  "training_source_scope": "research/r118c4as_retarded_source",
+  "late_steps": [
+    897,
+    1024
+  ],
+  "replay_steps": 1024,
+  "capture_shape": [
+    128,
+    32,
+    311
+  ],
+  "source_counts": [
+    5,
+    9,
+    17,
+    33
+  ],
+  "lanes": [
+    "uniform_index",
+    "transferred_goal_index",
+    "transferred_goal_time",
+    "late_offline_oracle"
+  ],
+  "late_kernel_indices": [
+    1,
+    64,
+    128
+  ],
+  "initial_state": "same late first-snapshot physical stock for every lane",
+  "clock": "integral du/H using original prescribed H and accepted endpoints",
+  "positivity": "positive linear interpolation of exterior activity",
+  "replay_gate": "exact archived gas_x gas_T dy ledger source center arrays over first1024; exact new endpoint clocks",
+  "scientific_target": "recoil eV/H and stock error against dense128 source with same3-knot physical kernel",
+  "separate_kernel_check": "direct late64 vs late1/128 normalized C interpolation; not full convergence bound",
+  "susceptibility_API": "saha_response(n_h_m3,t_k,f_he) with SahaState,dxe_dln_t,dxe_dln_n_h,dxe_df_he",
+  "native_guards": "existing saha_equilibrium Result/domain preserved; finite analytic derivatives; neutral working-precision branch",
+  "execution_limits": {
+    "capture_wall_s": 1200,
+    "kernel_per_knot_wall_s": 900,
+    "threads": 1
+  },
+  "scientific_nonclaims": [
+    "self-consistent source return",
+    "thermal feedback closure",
+    "complete redshift operator",
+    "global convergence",
+    "production speedup"
+  ]
+}
