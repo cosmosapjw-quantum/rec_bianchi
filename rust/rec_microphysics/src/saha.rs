@@ -280,3 +280,74 @@ pub fn bass_table(
     };
     Ok((out, report))
 }
+
+/// Analytic local responses of the ideal H/He equilibrium electron fraction.
+/// Temperature and hydrogen-density derivatives are with respect to their
+/// natural logarithms; the helium derivative is with respect to n_He/n_H.
+/// All other independent inputs are held fixed in each partial derivative.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SahaResponse {
+    pub state: SahaState,
+    pub dxe_dln_t: f64,
+    pub dxe_dln_n_h: f64,
+    pub dxe_df_he: f64,
+}
+
+/// Derivatives of the same equilibrium root returned by [`saha_equilibrium`].
+/// This does not differentiate a kinetic recombination history or change the
+/// unsmoothed Saha/history join. At f_he=0 the helium response is the trace-species
+/// limit. If the original root rounds to zero, return machine-neutral derivatives;
+/// this is not an assertion of exactly zero ionization at finite temperature.
+pub fn saha_response(n_h_m3: f64, t_k: f64, f_he: f64) -> Result<SahaResponse, SahaError> {
+    let state = saha_equilibrium(n_h_m3, t_k, f_he)?;
+    let x = state.xe;
+    if x == 0.0 {
+        return Ok(SahaResponse {
+            state,
+            dxe_dln_t: 0.0,
+            dxe_dln_n_h: 0.0,
+            dxe_df_he: 0.0,
+        });
+    }
+    let t = HYREC_KB_EV_K * t_k;
+    let common = (HYREC_SAHA_PER_CM3_EV32 * 1e6).ln() + 1.5 * t.ln() - n_h_m3.ln();
+    let lh = common - HYREC_EI_EV / t - x.ln();
+    let l1 = 4.0_f64.ln() + common - HE1_IONIZATION_EV / t - x.ln();
+    let l2 = l1 + common - HE2_IONIZATION_EV / t - x.ln();
+    let hm = lh.max(0.0);
+    let h0 = (-hm).exp();
+    let h1 = (lh - hm).exp();
+    let hn = h0 + h1;
+    let (h0, h1) = (h0 / hn, h1 / hn);
+    let m = 0.0_f64.max(l1).max(l2);
+    let p0 = (-m).exp();
+    let p1 = (l1 - m).exp();
+    let p2 = (l2 - m).exp();
+    let norm = p0 + p1 + p2;
+    let (p0, p1, p2) = (p0 / norm, p1 / norm, p2 / norm);
+    // Pairwise positive variances avoid subtracting nearly equal moments.
+    let vh = h0 * h1;
+    let vhe = p0 * p1 + 4.0 * p0 * p2 + p1 * p2;
+    let v = vh + f_he * vhe;
+    let (bh, b1, b2) = (
+        1.5 + HYREC_EI_EV / t,
+        1.5 + HE1_IONIZATION_EV / t,
+        1.5 + HE2_IONIZATION_EV / t,
+    );
+    let at = vh * bh + f_he * (p0 * p1 * b1 + 2.0 * p0 * p2 * (b1 + b2) + p1 * p2 * b2);
+    let gain = x / (x + v);
+    let out = SahaResponse {
+        state,
+        dxe_dln_t: gain * at,
+        dxe_dln_n_h: -gain * v,
+        dxe_df_he: gain * (p1 + 2.0 * p2),
+    };
+    if [out.dxe_dln_t, out.dxe_dln_n_h, out.dxe_df_he]
+        .iter()
+        .all(|v| v.is_finite())
+    {
+        Ok(out)
+    } else {
+        Err(SahaError::Domain)
+    }
+}
