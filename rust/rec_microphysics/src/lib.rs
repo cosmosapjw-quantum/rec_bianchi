@@ -14,3 +14,5 @@ pub mod live_line;
 pub mod dual_transport;
 pub mod angular_line;
 pub mod saha;
+
+pub mod rec_integrated;
