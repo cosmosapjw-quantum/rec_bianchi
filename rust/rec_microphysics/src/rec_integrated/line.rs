@@ -666,12 +666,7 @@ pub fn step(g: &Graph, table: &RateGrid, old: &State, u: f64) -> Result<Step, St
         z.gas_res, z.thermal.temperature_residual_k
     ))
 }
-pub fn prepare(
-    g: &Graph,
-    table: &RateGrid,
-    span: f64,
-    steps: usize,
-) -> Result<(State, Vec<Step>), String> {
+pub fn initial_state(g: &Graph, table: &RateGrid, span: f64) -> Result<State, String> {
     let u = U0 - span;
     let (tr, nh, hh) = bg(u);
     let x = initial_gas(u, table)?;
@@ -684,7 +679,15 @@ pub fn prepare(
         .zip(&g.x)
         .map(|(v, z)| v / ((H * (g.nu0 + d * z) / (KB_J * tr)).exp_m1()))
         .collect();
-    let initial = State { u, x, t: tm, y };
+    Ok(State { u, x, t: tm, y })
+}
+pub fn prepare(
+    g: &Graph,
+    table: &RateGrid,
+    span: f64,
+    steps: usize,
+) -> Result<(State, Vec<Step>), String> {
+    let initial = initial_state(g, table, span)?;
     let mut s = initial.clone();
     let mut out = vec![];
     for j in 1..=steps {
