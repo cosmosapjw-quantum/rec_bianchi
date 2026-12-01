@@ -2,11 +2,15 @@
 import numpy as np
 from scipy.linalg import cho_factor,cho_solve
 from scipy.sparse.linalg import expm_multiply
-def force_stock(v,r0,r1,mode):
+def force_stock(v,r0,r1,mode,survival=None):
     assert np.all(v>0) and np.all(r0>0) and np.all(r1>0)
     ratio=r1/r0
     if mode=='additive':return np.minimum(1.,ratio)*v+np.maximum(r1-r0,0.)
     if mode=='multiplicative':return ratio*v
+    if mode=='turnover':
+        assert survival is not None and np.all((survival>=0)&(survival<=1))
+        d=np.minimum(1.,ratio)*survival
+        return d*v+(r1-d*r0)
     raise ValueError(mode)
 def prep(C,p,dt):
     X=dt*C;di=p+X.sum(1);return di,X,(X.T/di)@X

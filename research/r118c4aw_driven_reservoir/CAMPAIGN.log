@@ -1,0 +1,24 @@
+{'label': 'frozen', 'command': ['/usr/bin/python3', '/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aw_driven_reservoir/campaign.py', 'frozen'], 'exit': 0, 'seconds': 17.945061084930785, 'sha': 'ca63cbf8ec972b4e88847154aa7d975f32f6ffd7739e268db2c9a3ab430f5be7'}
+{'label': 'dynamic', 'command': ['/usr/bin/python3', '/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aw_driven_reservoir/campaign.py', 'dynamic'], 'exit': -15, 'seconds': 182.8308981669834, 'sha': '4e5908c22524f922bffdc4b32f4b982c9bad7542737aef47b65f47a324a34e93'}
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aw_driven_reservoir/run.py", line 13, in <module>
+    with cf.ThreadPoolExecutor(2) as ex:list(ex.map(run,['dynamic','frozen']))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4aw_driven_reservoir/run.py", line 11, in run
+    print(row,flush=True);assert r==0,lane
+                                 ^^^^
+AssertionError: dynamic

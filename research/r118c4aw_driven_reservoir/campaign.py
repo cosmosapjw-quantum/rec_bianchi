@@ -1,7 +1,7 @@
 """Actual C4AV source/graph, positive reference-matched dynamic alternatives."""
 from pathlib import Path
 import numpy as np,json,math,hashlib,time,sys
-from scipy.constants import h,k,c,e
+from scipy.constants import h,k as k_B,c,e
 from scipy.linalg import solve,eigh
 from dynamics import force_stock,prep,factor,delta_from_prepared,frozen_delta
 D=Path(__file__).resolve().parent;V=D.parent/'r118c4av_weighted_bath';G=D.parent/'r118c4ao_event_nodes'
@@ -17,39 +17,44 @@ def inputs():
   assert b['raw_sha']==sha(f) and b['capture_sha']==meta['capture_sha'] and np.array_equal(knot['x'],xx)
   C[j]=knot['C']/scale/eta[j]
  nu=np.load(V/'KNOT_1.npz')['nu'];d0=ep*e/h
- pi_check=np.array([8*np.pi*d0/c**3*nu**2*np.exp(-h*nu/(k*t))*w/nn/scale for t,nn in zip(T,nh)])
- assert np.max(abs(pi_check-p)/p)<2e-14 and np.array_equal(p[0,:m]*a[0,:m],n0) or np.max(abs(p[0,:m]*a[0,:m]-n0))<1e-13
+ pi_check=np.array([8*np.pi*d0/c**3*nu**2*np.exp(-h*nu/(k_B*t))*w/nn/scale for t,nn in zip(T,nh)])
+ assert np.max(abs(pi_check-p)/p)<2e-14
+ assert np.max(abs(p[0,:m]*a[0,:m]-n0))<1e-13
  assert (p>0).all() and (a>0).all() and np.all(np.diff(T)<0) and np.all(np.diff(ts)>0)
  return m,xx,ep,scale,ts,T,eta,nh,nu,w,d0,p,a,C,knots,n0,meta
 def main():
  start=time.monotonic()
  m,xx,ep,scale,ts,T,eta,nh,nu,w,d0,p,a,C,knots,n0,meta=inputs();x,y=xx[:m],xx[m:];dx=x[:,None]-y[None,:]
- raw={};rows=[];fixed=[];labels=[(lam,mode) for lam in [1.,10.,100.,1000.] for mode in ['additive','multiplicative']]
+ raw={};rows=[];fixed=[];modes=['additive','multiplicative','turnover'];labels=[(lam,mode) for lam in [1.,10.,100.,1000.] for mode in modes];nl=len(labels);pi_guard=0.;inc_count=0;dec_count=0
+ H=np.load(V/'CAPTURE.npz')['clock'][:,3]
+ widths=np.where(y<0,w[m:][y<0].sum(),w[m:][y>0].sum())*d0
  def kernel(temp,neutral):
   j=int(np.clip(np.searchsorted(-T[knots],-temp)-1,0,len(knots)-2));l,r=knots[j:j+2];f=(temp-T[l])/(T[r]-T[l]);assert -1e-12<=f<=1+1e-12
   return neutral*((1-f)*C[l]+f*C[r])
  for sub in [1,2,4]:
   nout=a.shape[1]-m
-  ui=np.repeat(n0[None,:],8,axis=0);vo=np.array([lam*p[0,m:]*a[0,m:] for lam,mode in labels])
+  ui=np.repeat(n0[None,:],nl,axis=0);vo=np.array([lam*p[0,m:]*a[0,m:] for lam,mode in labels])
   origN=np.sum(ui,axis=1)+np.sum(vo,axis=1);origE=ui@x+vo@y
-  ref0=p[0,m:]*a[0,m:];fN=np.zeros(8);fU=np.zeros(8);J=np.zeros(8);gn=np.zeros(8);gu=np.zeros(8);maxres=np.zeros((8,5));led=[]
+  ref0=p[0,m:]*a[0,m:];fN=np.zeros(nl);fU=np.zeros(nl);J=np.zeros(nl);gn=np.zeros(nl);gu=np.zeros(nl);maxres=np.zeros((nl,5));led=[]
   ufix=n0.copy();jfix=0.;pos=0.
   for i in range(1,len(ts)):
    dt=(ts[i]-ts[i-1])/sub
    for j in range(1,sub+1):
     f=j/sub;temp=(1-f)*T[i-1]+f*T[i];neutral=(1-f)*eta[i-1]+f*eta[i];density=(1-f)*nh[i-1]+f*nh[i];act=(1-f)*a[i-1]+f*a[i]
     if j==sub:pi=p[i]
-    else:pi=8*np.pi*d0/c**3*nu**2*np.exp(-h*nu/(k*temp))*w/density/scale
+    else:pi=8*np.pi*d0/c**3*nu**2*np.exp(-h*nu/(k_B*temp))*w/density/scale
+    pi_mid=np.exp((1-f)*np.log(p[i-1])+f*np.log(p[i]));relpi=float(np.max(abs(pi/pi_mid-1)));pi_guard=max(pi_guard,relpi);assert relpi<1e-6,(sub,i,j,relpi)
     ref=pi[m:]*act[m:];mat=kernel(temp,neutral);assert (mat>=0).all() and (ref>0).all()
+    inc_count+=int(np.sum(ref>ref0));dec_count+=int(np.sum(ref<ref0));hubble=(1-f)*H[i-1]+f*H[i];survival=np.exp(-dt*hubble*nu[m:]/widths)
     di,X,K=prep(mat,pi[:m],dt)
     ufix=(pi[:m]/di)*(ufix+X@act[m:]);jfix+=float(np.sum(dx*X*(act[m:][None,:]-ufix[:,None]/pi[:m,None])))
     # Two independent positive driver maps agree exactly on observed reference stock.
-    for k,lam in enumerate([1.,10.,100.,1000.]):
+    for ilam,lam in enumerate([1.,10.,100.,1000.]):
      q=lam*pi[m:];F=factor(q,di,X,K)
-     for l,mode in enumerate(['additive','multiplicative']):
-      b=2*k+l;old=vo[b].copy();rr0=lam*ref0;rr=lam*ref
-      v=force_stock(old,rr0,rr,mode)
-      assert np.max(abs(force_stock(rr0,rr0,rr,mode)-rr)/rr)<1e-14
+     for imode,mode in enumerate(modes):
+      b=len(modes)*ilam+imode;old=vo[b].copy();rr0=lam*ref0;rr=lam*ref
+      v=force_stock(old,rr0,rr,mode,survival)
+      assert np.max(abs(force_stock(rr0,rr0,rr,mode,survival)-rr)/rr)<1e-14
       force=v-old;fN[b]+=math.fsum(force);fU[b]+=float(y@force)
       u=ui[b];du,dv=delta_from_prepared(pi[:m],q,u,v,di,X,F)
       up=u+du;vp=v+dv;assert (up>0).all() and (vp>0).all()
@@ -65,12 +70,12 @@ def main():
        full=solve(M,np.r_[u,v],assume_a='pos')*np.r_[pi[:m],q]
        parity=float(np.linalg.norm(np.r_[up,vp]-full)/np.linalg.norm(full));assert parity<1e-10
       else:parity=0.
-      maxres[b]=np.maximum(maxres[b],[Ndef/max(absflux,1e-30),Udef/max(grossE,1e-30),node,parity,float(np.max(abs(force_stock(rr0,rr0,rr,mode)-rr)/rr))])
+      maxres[b]=np.maximum(maxres[b],[Ndef/max(absflux,1e-30),Udef/max(grossE,1e-30),node,parity,float(np.max(abs(force_stock(rr0,rr0,rr,mode,survival)-rr)/rr))])
       ui[b]=up;vo[b]=vp
     ref0=ref
     led.append(np.c_[np.sum(ui,axis=1),np.sum(vo,axis=1),ui@x+vo@y,fN,fU,J,gn,gu])
   led=np.asarray(led);Jfix=jfix*ep*scale
-  if sub==1:assert abs(Jfix-meta['rows'][1]['reference_eV_H'])<1e-18,(Jfix,meta['rows'][1]['reference_eV_H'])
+  target=next(v['recoil_eV_H'] for v in meta['temporal'] if v['sub']==sub);assert abs(Jfix-target)<1e-18,(sub,Jfix,target)
   fixed.append(dict(sub=sub,recoil_eV_H=Jfix,positive=bool((ufix>0).all())))
   for b,(lam,mode) in enumerate(labels):
    Nerr=float(np.max(abs(led[:,b,0]+led[:,b,1]-origN[b]-led[:,b,3])));Uerr=float(np.max(abs(led[:,b,2]-origE[b]-led[:,b,4]-led[:,b,5])))
@@ -80,7 +85,7 @@ def main():
   raw[f'sub{sub}_ledger']=led;raw[f'sub{sub}_inner']=ui;raw[f'sub{sub}_outer']=vo;raw[f'sub{sub}_fixed']=ufix
   print('DYNAMIC',sub,[(r['capacity'],r['mode'],r['relative_recoil_difference']) for r in rows if r['sub']==sub],flush=True)
  np.savez_compressed(D/'DYNAMIC.npz',**raw)
- put(D/'DYNAMIC.json',dict(scope='Conditional reciprocal cross-only dynamic exterior, fixed actual frequency chart and prescribed AV source/gas clock; two positive reference-matched forcing maps are alternative unresolved owner models, not physical native return',source_sha=sha(V/'STUDY.npz'),capture_sha=sha(V/'CAPTURE.npz'),knot_hashes={str(j+1):sha(V/f'KNOT_{j+1}.npz') for j in knots},duration_s=float(ts[-1]),rows=rows,fixed=fixed,raw_sha=sha(D/'DYNAMIC.npz'),seconds=time.monotonic()-start))
+ put(D/'DYNAMIC.json',dict(scope='Conditional reciprocal cross-only dynamic exterior, fixed actual frequency chart and prescribed AV source/gas clock; two positive reference-matched forcing maps are alternative unresolved owner models, not physical native return',source_sha=sha(V/'STUDY.npz'),capture_sha=sha(V/'CAPTURE.npz'),knot_hashes={str(j+1):sha(V/f'KNOT_{j+1}.npz') for j in knots},duration_s=float(ts[-1]),stage_pi_log_chord_max_relative=pi_guard,reference_increment_counts=dict(increase=inc_count,decrease=dec_count),turnover='extra conditional retention exp(-dt H nu / band_width), physical redshift crossing scale only, not retarded owner response',outer_band_width_hz=widths[[0,-1]].tolist(),rows=rows,fixed=fixed,raw_sha=sha(D/'DYNAMIC.npz'),seconds=time.monotonic()-start))
 def frozen():
  start=time.monotonic();m,xx,ep,scale,*_=inputs()
  f=V/'KNOT_1.npz';z=np.load(f);C=z['C']/scale;P=z['Pi']/scale;A=z['activity'];x,y=xx[:m],xx[m:];pi=P[:m];base=P[m:];rows=[];raw={}
