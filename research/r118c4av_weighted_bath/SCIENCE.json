@@ -1,0 +1,339 @@
+{
+  "rows": [
+    {
+      "knots": 2,
+      "count": 5,
+      "uniform": 0.00012314167714202808,
+      "L2": 3.262544525213702e-05,
+      "goal": 3.262544525213702e-05,
+      "goal_over_uniform": 0.264942349408704
+    },
+    {
+      "knots": 2,
+      "count": 9,
+      "uniform": 4.99498337743812e-05,
+      "L2": 7.009200777800858e-05,
+      "goal": 7.74832646173729e-05,
+      "goal_over_uniform": 1.5512216710741755
+    },
+    {
+      "knots": 2,
+      "count": 17,
+      "uniform": 6.854094477396593e-06,
+      "L2": 2.5696880659031545e-05,
+      "goal": 2.182894096546369e-05,
+      "goal_over_uniform": 3.1848030454571483
+    },
+    {
+      "knots": 2,
+      "count": 33,
+      "uniform": 1.0530033691432195e-05,
+      "L2": 1.3480161257796045e-05,
+      "goal": 4.420899270765559e-06,
+      "goal_over_uniform": 0.4198371439554502
+    },
+    {
+      "knots": 3,
+      "count": 5,
+      "uniform": 0.00012314390536257813,
+      "L2": 3.262785818114137e-05,
+      "goal": 3.262785818114137e-05,
+      "goal_over_uniform": 0.26495714980837826
+    },
+    {
+      "knots": 3,
+      "count": 9,
+      "uniform": 4.9948315190103716e-05,
+      "L2": 7.008922293042802e-05,
+      "goal": 7.747973318731054e-05,
+      "goal_over_uniform": 1.5511981313568237
+    },
+    {
+      "knots": 3,
+      "count": 17,
+      "uniform": 6.8535673031843495e-06,
+      "L2": 2.5696446522948485e-05,
+      "goal": 2.1828748266466145e-05,
+      "goal_over_uniform": 3.1850199028940636
+    },
+    {
+      "knots": 3,
+      "count": 33,
+      "uniform": 1.0528221669677456e-05,
+      "L2": 1.3479977208725027e-05,
+      "goal": 4.421568728428551e-06,
+      "goal_over_uniform": 0.41997298947107087
+    }
+  ],
+  "reference": [
+    {
+      "kernel_knots": [
+        1,
+        128
+      ],
+      "reference_eV_H": 3.972876222202386e-09,
+      "number_defect": 2.220446049250313e-15,
+      "energy_defect": 1.086630785351872e-14
+    },
+    {
+      "kernel_knots": [
+        1,
+        64,
+        128
+      ],
+      "reference_eV_H": 3.972196458910119e-09,
+      "number_defect": 1.5543122344752192e-15,
+      "energy_defect": 9.78470776624718e-15
+    }
+  ],
+  "maxadj": 4.6743460626557324e-21,
+  "temporal": [
+    {
+      "sub": 1,
+      "recoil_eV_H": 3.9721964589103016e-09,
+      "positive": true
+    },
+    {
+      "sub": 2,
+      "recoil_eV_H": 3.9726131774448206e-09,
+      "positive": true
+    },
+    {
+      "sub": 4,
+      "recoil_eV_H": 3.9728216221024385e-09,
+      "positive": true
+    }
+  ],
+  "prior_new_weight_cosine": 0.9999968200588805,
+  "kernel_2to3_relative": 0.00017113033035975748,
+  "max_number": 2.220446049250313e-15,
+  "max_energy": 1.086630785351872e-14,
+  "capture": {
+    "scope": "actual native C4AL accepted endpoints1409--1536; prescribed original T and geometry; physical outgoing occupancy; no virtual stock substitution",
+    "replayed_steps": 1536,
+    "captured_steps": [
+      1409,
+      1536
+    ],
+    "source_code_sha": "6e9b58495f93ba322b94e897acff6d96b0f8c8e85687d5d206cef9adbef72b54",
+    "archive_sha": "4f41a8d91b6f6d1dcd4fefaf30429d13f8a6c1aa9520e332b8b3e138381d6857",
+    "replay_sha": "bcffee85cc64b84cfb28ae37c069cbb83105d7e0792bb0d68364b5d26bec1660",
+    "capture_sha": "2a4d494e1dfe8982b935afd804bbca0283b85a450e136687da06f32bb5f8b37b",
+    "frozen_training_sha": "09b5c326ef848f2d9924e69f9187e01920b9273bcbb853fd096e850886df4e4e",
+    "byte_parity": {
+      "gas_x": true,
+      "gas_T": true,
+      "dy": true,
+      "ledger": true,
+      "source": true,
+      "center": true
+    },
+    "clock_first": [
+      -7.004744303643013,
+      0.14481484609960316,
+      3003.054696260745,
+      5.144917863950273e-14,
+      254149738.17000005,
+      3003.0874882195867
+    ],
+    "clock_last": [
+      -7.003449279796017,
+      0.14277583389662862,
+      2999.1676711819364,
+      5.134121662402837e-14,
+      253164263.81381893,
+      2999.200935440169
+    ]
+  },
+  "acquisition": {
+    "scope": "chronological selection with known complete clock, spectra paid; offline reconstruction and scoring",
+    "rows": [
+      {
+        "count": 5,
+        "policy": "causal_L2",
+        "acquired": [
+          0,
+          33,
+          64,
+          95,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 5,
+        "policy": "causal_goal",
+        "acquired": [
+          0,
+          33,
+          64,
+          95,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 9,
+        "policy": "causal_L2",
+        "acquired": [
+          0,
+          15,
+          32,
+          47,
+          56,
+          78,
+          93,
+          110,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 9,
+        "policy": "causal_goal",
+        "acquired": [
+          0,
+          15,
+          32,
+          47,
+          55,
+          77,
+          94,
+          111,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 17,
+        "policy": "causal_L2",
+        "acquired": [
+          0,
+          8,
+          16,
+          24,
+          34,
+          42,
+          49,
+          56,
+          65,
+          72,
+          80,
+          87,
+          94,
+          102,
+          110,
+          118,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 17,
+        "policy": "causal_goal",
+        "acquired": [
+          0,
+          8,
+          16,
+          24,
+          34,
+          41,
+          49,
+          56,
+          65,
+          73,
+          81,
+          88,
+          96,
+          103,
+          112,
+          118,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 33,
+        "policy": "causal_L2",
+        "acquired": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          34,
+          38,
+          41,
+          44,
+          47,
+          49,
+          51,
+          53,
+          55,
+          58,
+          63,
+          68,
+          73,
+          78,
+          82,
+          88,
+          92,
+          96,
+          102,
+          106,
+          110,
+          114,
+          118,
+          122,
+          127
+        ],
+        "callback_replay_identical": true
+      },
+      {
+        "count": 33,
+        "policy": "causal_goal",
+        "acquired": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          34,
+          37,
+          40,
+          44,
+          47,
+          50,
+          52,
+          54,
+          57,
+          62,
+          66,
+          69,
+          72,
+          76,
+          79,
+          82,
+          85,
+          92,
+          98,
+          104,
+          109,
+          113,
+          118,
+          122,
+          127
+        ],
+        "callback_replay_identical": true
+      }
+    ],
+    "frozen_weight_sha": "5d3c4638852b533c16481655bd0eb732e5114649699de0c50d6f84d0d6bb34b6"
+  },
+  "scope": "new actual late source window1409\u20131536, conditional prescribed cross-only bath; no native feedback"
+}
