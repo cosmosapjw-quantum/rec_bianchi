@@ -7,7 +7,7 @@ from clock_probe import bind,m
 import extend
 D=Path(__file__).resolve().parent
 def run(span,n,limit):
- t0=time.monotonic();out=D/f'native_{span:g}';out.mkdir(exist_ok=True)
+ t0=time.monotonic();out=D/(f'native_{span:g}' + ('_fine' if n!=math.ceil(span/3e-5) else ''));out.mkdir(exist_ok=True)
  p=m.HotProblem(None,True);geo=bind(p,span,n);he=p.he
  src=m.classical.source();gas,meta=m.classical.run(src,'emla',method='Radau',tol=1e-11,u1=float(he[-1]),nq=4001)
  xref=PchipInterpolator(gas['u'],gas['x'])(he);tref=PchipInterpolator(gas['u'],gas['tm'])(he)
@@ -38,4 +38,4 @@ def run(span,n,limit):
  result=dict(scope='prescribed independent EMLA gas, original geometry anchor, evolved native radiation preparation; subsequent live original capture; not full autonomous early gas',span=span,n=n,post=16,accepted=len(rows),prepared=min(n,len(rows)),live=max(0,len(rows)-n),status='COMPLETE' if len(rows)==len(he)-1 else 'REFUSED_OR_CENSORED',failure=fail,geometry=geo,source_meta=meta,graph_paths=p.graph_paths,raw_sha=m.sha(raw),rows=rows,seconds=time.monotonic()-t0)
  m.put(out/'RESULT.json',result);print('DONE',span,result['status'],result['prepared'],result['live'],str(fail)[:200],flush=True)
 if __name__=='__main__':
- a=argparse.ArgumentParser();a.add_argument('span',type=float);a.add_argument('--limit',type=float,default=420);v=a.parse_args();run(v.span,math.ceil(v.span/3e-5),v.limit)
+ a=argparse.ArgumentParser();a.add_argument('span',type=float);a.add_argument('--limit',type=float,default=420);a.add_argument('--n',type=int);v=a.parse_args();run(v.span,v.n or math.ceil(v.span/3e-5),v.limit)
