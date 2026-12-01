@@ -1,0 +1,25 @@
+{
+  "schema": "independent-research-node-v1",
+  "cycle": "R118-C4AT",
+  "node_id": "REC-C4AT-SAHA-RESPONSE-01",
+  "status": "IMPLEMENTATION_VERIFIED_FINITE_DOMAIN",
+  "result": "Additive joint H/He Saha analytic susceptibilities in native Rust; old state/joins unchanged;8 targeted tests passed",
+  "api": "rec_microphysics::saha::saha_response",
+  "derivatives": [
+    "dxe_dln_t at fixed n_H,f_He",
+    "dxe_dln_n_h at fixed T,f_He",
+    "dxe_df_he at fixed n_H,T"
+  ],
+  "source_identity": {
+    "rust/rec_microphysics/src/saha.rs": "70c34ea29e132cd144175b67d6d565008051150ce11cab0dfb4f965a6898202e",
+    "rust/rec_microphysics/tests/r118c4at_saha_response.rs": "47a54b97ef9f2870da328d10cbac3aebe1f5656d56656b012287fb0436a7d511",
+    "rust/rec_microphysics/examples/saha_response.rs": "8ea68540630c4e74f010326fe04b758c0f14a353ea60fc09e408303e7ff28eda"
+  },
+  "evidence": {
+    "SAHA_RESPONSE.json": "eba80b000df82ee786d0221e8dc575d00daf1cd15dacacfcd1efec40cebed075",
+    "NATIVE_TEST.log": "27cc5ea4f96de06fd3da82a1552f6f1e1268910f82cd03264b1ae00156f80189",
+    "PARENT_REVIEW.json": "65627dbc01dd96c295bf0ca622b09ea966e3c5543f831b4bb7151e47f28f9573"
+  },
+  "scope": "Ideal H/He equilibrium with original native constants and statistical factors; original kinetic table and unsmoothed join preserved; no kinetic-history tangent or global floating-point-domain theorem",
+  "verified_domain": "Six60-digit reference temperatures2500..50000K at nH=1e9m^-3;15 native nH/T finite-difference points, pureH/traceHe, early cosmological chain rule and explicit extreme/domain cases in the committed tests"
+}

@@ -11,3 +11,9 @@
 - No native finite-volume cells are inferred and no fitted normalization is introduced.
 - The v0.65 scalar theory and v0.66--v0.68 direct-node, one-photon, two-photon/Raman, and characteristic-source adapters remain unaffected.
 - Next: **PR-05C2C1B2B1E1C split-domain replacement**. Dynamic macro solution, preconditioner and Rust work remain deferred until the owner swap is complete.
+
+## R118-C4AT scoped advance (2026-12-01)
+
+PR-05C2C1B2B1E1C remains **PARTIAL_ADVANCE_NOT_ADMITTED** (original completion delta0; acceptance unchanged). [The late-source holdout and separate time/kernel budget](../research/r118c4at_source_holdout/REPORT.md) advance its source-resolution evidence; frozen early goal schedules failed every tested same-budget uniform comparison in this later window. Source return, physical normalization and coupled thermal/redshift ownership remain open. [The exact evidence delta](../research/r118c4at_source_holdout/ORIGINAL_DAG_DELTA.json) preserves the original obligations.
+
+An independent [native Saha response API](../research/r118c4at_source_holdout/INDEPENDENT_DAG.json) supplies analytic local equilibrium susceptibilities with8 targeted tests passing. It preserves the original equilibrium state and unsmoothed table join and does not claim the deferred dynamic atomic macro.
