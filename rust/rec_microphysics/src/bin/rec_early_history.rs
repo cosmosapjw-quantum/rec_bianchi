@@ -4,7 +4,12 @@
 //!
 //!   rec_early_history --history HISTORY.csv --z-emit Z [--z-end 0]
 //!       [--saha-dlna 0.005] [--n-h0-m3 X] [--t-cmb-k T] [--f-he F]
-//!       > table.tsv 2> report.json
+//!       [--columns eta|z] > table.tsv 2> report.json
+//!
+//! `--columns z` (BASS R160 perturbation engine) writes z, x_e per H and the baryon
+//! temperature T_b [K] instead of eta, x_e: T_b is the history column `Tm_K`
+//! (linear in z) where the history owns the table and T_CMB (1 + z) in the Saha
+//! era, where Compton coupling holds the gas at the photon temperature.
 //!
 //! HISTORY.csv has a header with columns `z` and `xe` (e.g. the committed
 //! `independent_integer_z_history.csv`). The report lists the join difference and
@@ -40,6 +45,7 @@ fn run() -> Result<(), String> {
             "n-h0-m3",
             "t-cmb-k",
             "f-he",
+            "columns",
         ]
         .contains(&key.as_str())
         {
@@ -79,6 +85,12 @@ fn run() -> Result<(), String> {
             .ok_or(format!("history lacks column {name}"))
     };
     let (cz, cx) = (column("z")?, column("xe")?);
+    let columns = opt.get("columns").map(String::as_str).unwrap_or("eta");
+    if !matches!(columns, "eta" | "z") {
+        return Err("--columns must be eta or z".into());
+    }
+    let ct = column("Tm_K").ok();
+    let mut temperature: Vec<(f64, f64)> = Vec::new();
     let mut history = Vec::new();
     for (i, line) in lines.filter(|l| !l.trim().is_empty()).enumerate() {
         let f: Vec<&str> = line.split(',').collect();
@@ -90,11 +102,34 @@ fn run() -> Result<(), String> {
                 .map_err(|_| format!("invalid number on history row {}", i + 2))
         };
         history.push((field(cz)?, field(cx)?));
+        if let Some(c) = ct {
+            temperature.push((field(cz)?, field(c)?));
+        }
     }
+    temperature.sort_by(|a, b| a.0.total_cmp(&b.0));
     let (table, report) = bass_table(z_emit, z_end, dlna, &history, &composition)?;
-    println!("eta\txe_per_H");
-    for (eta, xe) in &table {
-        println!("{eta:.17e}\t{xe:.17e}");
+    if columns == "z" {
+        // Baryon temperature: history Tm_K inside its range, T_CMB (1 + z) above it.
+        let t_b = |z: f64| -> f64 {
+            let n = temperature.len();
+            if n < 2 || z > temperature[n - 1].0 {
+                return composition.t_cmb_k * (1.0 + z);
+            }
+            let j = temperature.partition_point(|r| r.0 <= z).clamp(1, n - 1);
+            let (a, b) = (temperature[j - 1], temperature[j]);
+            a.1 + (b.1 - a.1) * (z - a.0) / (b.0 - a.0)
+        };
+        println!("z\txe_per_H\tT_b_K");
+        for (eta, xe) in &table {
+            let z = (1.0 + z_emit) * (-eta).exp() - 1.0;
+            let z = if z < 0.0 && z > -1e-12 { 0.0 } else { z };
+            println!("{z:.17e}\t{xe:.17e}\t{:.17e}", t_b(z));
+        }
+    } else {
+        println!("eta\txe_per_H");
+        for (eta, xe) in &table {
+            println!("{eta:.17e}\t{xe:.17e}");
+        }
     }
     let a1 = 1.0 + z_emit;
     eprintln!(
