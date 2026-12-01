@@ -1,0 +1,54 @@
+{
+  "node_id": "PR-05C2C1B2B1E1C",
+  "cycle": "R118-C4BC",
+  "original_authority": "docs/CURRENT_STATE.md",
+  "authority_commit": "e9d9d6bebdea57ff85ef4b81b9207a1c748593e9",
+  "read_revision": "70be67973572d51a2e7a10c424846ae06b3547a2",
+  "previous_delta": "research/r118c4bb_thermal_root/ORIGINAL_DAG_DELTA.json",
+  "previous_delta_sha": "20b894684237275120398a5bacb90ca2f9d19f4bcfb490bd0a26b92a7d1244c5",
+  "status_before": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "status_after": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "original_acceptance_unchanged": true,
+  "completed_original_nodes_delta": 0,
+  "actual_progress": {
+    "initial_lanes": [
+      {
+        "label": "capacity",
+        "status": "COMPLETE",
+        "steps": 16
+      },
+      {
+        "label": "capture_capped",
+        "status": "REFUSED",
+        "steps": 0
+      },
+      {
+        "label": "capture_hot",
+        "status": "REFUSED",
+        "steps": 0
+      },
+      {
+        "label": "no_owner_hot",
+        "status": "REFUSED",
+        "steps": 0
+      }
+    ],
+    "earlier_window": [
+      886,
+      893
+    ],
+    "earlier_steps": 8,
+    "initial_capture_admitted": false
+  },
+  "remaining": [
+    "initial effective capture refuses sampled temperature domain even with hot guard",
+    "complete microscopic kinetic-energy owner and initial non-equilibrium transient unresolved",
+    "full thermal history and coupled reverse adjoint, moving external geometry unresolved"
+  ],
+  "evidence": {
+    "SCIENCE.json": "de761ab0cc721b210f4e3ad96645bcca5141ddc86f67d2d00c665bdec630d3b9",
+    "BUDGET.json": "fa3d75883f0acda06150e77d69eb3a4b61c284669bea2dca189f60a6f2f8c834",
+    "PARENT_REVIEW.json": "354035c496d50b13af1ccc8035c0e3333bc089a9732bfb0a9099b81c2ba9d88f"
+  },
+  "next_obligation": "Derive missing initial non-equilibrium kinetic owner from actual source and population history; compare earlier live capture on refined BASS graphs. Extend successful actual windows only within table domain and build thermal reverse coupled adjoint. Do not calibrate capture scale to enforce a root."
+}
