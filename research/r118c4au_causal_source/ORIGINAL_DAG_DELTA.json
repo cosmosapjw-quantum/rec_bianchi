@@ -1,0 +1,101 @@
+{
+  "node_id": "PR-05C2C1B2B1E1C",
+  "cycle": "R118-C4AU",
+  "original_authority": "docs/CURRENT_STATE.md",
+  "authority_commit": "e9d9d6bebdea57ff85ef4b81b9207a1c748593e9",
+  "read_revision": "a9b6b11d54c279c98c480c0489075eabac1afa11",
+  "previous_delta": "research/r118c4at_source_holdout/ORIGINAL_DAG_DELTA.json",
+  "previous_delta_sha": "5f3f8d659c69d3cf027bfe61ac4a631f213b4db68e047ece75bce257546bef1e",
+  "status_before": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "status_after": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "original_acceptance_unchanged": true,
+  "completed_original_nodes_delta": 0,
+  "actual_progress": {
+    "five_kernel_knots": [
+      1,
+      32,
+      64,
+      96,
+      128
+    ],
+    "kernel_3to5_relative": 4.921090766285776e-05,
+    "causal_comparison": [
+      {
+        "knots": 3,
+        "count": 5,
+        "uniform": 0.0006354558473554084,
+        "uniform_time": 0.0006354558473554084,
+        "causal": 0.0006297382039302789,
+        "causal_ratio": 0.9910022963059908
+      },
+      {
+        "knots": 3,
+        "count": 9,
+        "uniform": 0.0001363469771779809,
+        "uniform_time": 0.0001363469771779809,
+        "causal": 0.0001649052017879105,
+        "causal_ratio": 1.209452568740494
+      },
+      {
+        "knots": 3,
+        "count": 17,
+        "uniform": 3.795272323303297e-05,
+        "uniform_time": 3.795272323303297e-05,
+        "causal": 4.1601431423804074e-05,
+        "causal_ratio": 1.0961382446357728
+      },
+      {
+        "knots": 3,
+        "count": 33,
+        "uniform": 4.546582117215909e-06,
+        "uniform_time": 7.700106084836786e-06,
+        "causal": 1.1924460534179353e-05,
+        "causal_ratio": 2.6227307077610367
+      },
+      {
+        "knots": 5,
+        "count": 5,
+        "uniform": 0.000635455307421438,
+        "uniform_time": 0.000635455307421438,
+        "causal": 0.0006297377864111464,
+        "causal_ratio": 0.9910024813019624
+      },
+      {
+        "knots": 5,
+        "count": 9,
+        "uniform": 0.00013634618126414605,
+        "uniform_time": 0.00013634618126414605,
+        "causal": 0.0001649049283996592,
+        "causal_ratio": 1.2094576237539485
+      },
+      {
+        "knots": 5,
+        "count": 17,
+        "uniform": 3.795272581873841e-05,
+        "uniform_time": 3.795272581873841e-05,
+        "causal": 4.1601532061944806e-05,
+        "causal_ratio": 1.0961408216272273
+      },
+      {
+        "knots": 5,
+        "count": 33,
+        "uniform": 4.546373223778708e-06,
+        "uniform_time": 7.700011821721195e-06,
+        "causal": 1.1924451399236017e-05,
+        "causal_ratio": 2.622849205795083
+      }
+    ],
+    "source_owner": "fixed archived capture"
+  },
+  "remaining": [
+    "kernel interpolation and time error still larger than some sampling errors; no certified continuum error",
+    "causal source selection not promoted; need physics-weighted estimator and new holdout windows",
+    "full native centre/exterior transfer dictionary, physical normalization, capture-weighted kinetic-energy rates, return/redshift/thermal feedback and gas-root/active reconstruction transpose remain open"
+  ],
+  "evidence": {
+    "SCIENCE.json": "ddcc89e2da5d74d577be046c2cb57a5d933795887a2a6b0470558523403c7667",
+    "BUDGET.json": "c4e851cb5e7385076d601480d7f8dcf27ffb5d66a11f27cbe8e5554a526b62a5",
+    "PARENT_REVIEW.json": "785fc24410ec3233bd08935663f3f44c6a1eb1376dd39187bb7672595831dede"
+  },
+  "next_obligation": "Retain uniform source policy; design physics-weighted local causal estimator with new disjoint physical windows and charge all kernel/source evaluations. Increase direct kernel knot accuracy only with separately measured time/owner errors. Preserve native centre/exterior, return, redshift, thermal and gas-root/active reconstruction obligations."
+}
