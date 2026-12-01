@@ -1,0 +1,11 @@
+energy_check 8 1.0 1.0849529975814646e-11 1.0849529976005324e-11 -1.9067805589054402e-22 1.757477571030681e-11
+energy_check 8 10.0 1.356031721793527e-11 1.3560317217138502e-11 7.967671847574989e-22 5.87572673966411e-11
+energy_check 8 100.0 1.399192711069664e-11 1.3991927141232998e-11 -3.053635782054669e-20 2.182426874605335e-09
+Traceback (most recent call last):
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4av_weighted_bath/reservoir_debug.py", line 45, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/Downloads/htt_r109_original_rec/research/r118c4av_weighted_bath/reservoir_debug.py", line 38, in main
+    direct=float(ep*(x[:m]@(pi*(a-a0))+x[m:]@(lam*po*(b-b0))));print("energy_check",steps,lam,J,direct,J-direct,abs(J-direct)/max(abs(J),abs(direct),1e-25),flush=True);assert abs(J-direct)<1e-9*max(abs(J),abs(direct),1e-25)
+                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
