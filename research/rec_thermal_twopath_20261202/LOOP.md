@@ -58,3 +58,7 @@ Fresh release target in /tmp, single-threaded jobs; at most one shell grid and o
 ## C5. Rust two-path implementation
 
 Added the rec_thermal_twopath example and reusable compare_capture/compare_absorption API. Common input and outputs connect independently evolved harmonic absorption and directional attenuation. The direct finite-shell QSS computation has explicit quadrature validity, and preserves an absent canonical comparator above its domain. C5-build.log records successful release compilation.
+
+## C6. Regression and domain checks
+
+Ran complete Rust library and integration tests, including new isotropic attenuation, frame reflection, transparent-cell, invalid input and independent common-tangent comparisons. An initial compile error located a sparse checkout omission: the tracked HEI_C_FIXTURE.tsv is used by an existing test. Restored its exact directory and reran at the same tolerances. See C6-tests.log and C6-first.log.
