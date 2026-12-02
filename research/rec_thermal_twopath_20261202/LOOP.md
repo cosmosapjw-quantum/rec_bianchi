@@ -34,3 +34,7 @@ Admit the conditional positive-measure identities and bounded projection contrac
 ## R9. Computational contract
 
 Inputs: pinned atom.bin, T_r=3028.0305 K, r=0.99999,1,1.00001, 20/32/40/48 shells, 128 quadrature nodes (comparison 64 and 192), plus a .034 log-scale-factor span, source-matched starting gas, 1134 preparation subdivisions, native graph 281 vs 561 for shell 20. Branch/seed and boundaries exactly those in REPRODUCE.md. New shared collision comparison: N_H=1e22 m^-2, E0=20 or 13.7 eV, clip only geometric μ* to integration domain, split Gaussian rule; b=0 and finite b; convergence in angular order separately from operator accuracy. Frozen angular optical-depth step uses matrix action to a norm-relative tolerance. Expose model and discretization errors independently. RMS or absolute photon errors dimensionless.
+
+## R10. Theory handoff
+
+The admissible matched quantity is the local source value or photon moments at fixed observer, column and IC. Atomic source mismatch cannot be explained by changing angular closure. Restore at this branch's R10 and replay python3 research/rec_thermal_twopath_20261202/probe.py. Next C1 takes an independently executed native reference sample and fixed input identity, C5 installs callable Rust routines, C7/C8 evaluate shell and angular/graph convergence. Original next-node obligations remain attached to PR-05C2C1B2B1E1C.
