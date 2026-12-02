@@ -30,3 +30,7 @@ probe.py uses the published 48-shell 64/128/192-point calculations, both resolve
 ## R8. Decision
 
 Admit the conditional positive-measure identities and bounded projection contraction. Existing secants support source thermal-moment consistency; they do not validate canonical/finite-shell agreement. Preserve the canonical restriction r≤1, the finite atom's signed return, and the independent perturbative and directional angular routes. A measured discrepancy at finite shell cutoff or spectral order is an output. No numerical extrapolation establishes an infinite-shell limit.
+
+## R9. Computational contract
+
+Inputs: pinned atom.bin, T_r=3028.0305 K, r=0.99999,1,1.00001, 20/32/40/48 shells, 128 quadrature nodes (comparison 64 and 192), plus a .034 log-scale-factor span, source-matched starting gas, 1134 preparation subdivisions, native graph 281 vs 561 for shell 20. Branch/seed and boundaries exactly those in REPRODUCE.md. New shared collision comparison: N_H=1e22 m^-2, E0=20 or 13.7 eV, clip only geometric μ* to integration domain, split Gaussian rule; b=0 and finite b; convergence in angular order separately from operator accuracy. Frozen angular optical-depth step uses matrix action to a norm-relative tolerance. Expose model and discretization errors independently. RMS or absolute photon errors dimensionless.
