@@ -17,3 +17,7 @@
 PR-05C2C1B2B1E1C remains **PARTIAL_ADVANCE_NOT_ADMITTED** (original completion delta0; acceptance unchanged). [The late-source holdout and separate time/kernel budget](../research/r118c4at_source_holdout/REPORT.md) advance its source-resolution evidence; frozen early goal schedules failed every tested same-budget uniform comparison in this later window. Source return, physical normalization and coupled thermal/redshift ownership remain open. [The exact evidence delta](../research/r118c4at_source_holdout/ORIGINAL_DAG_DELTA.json) preserves the original obligations.
 
 An independent [native Saha response API](../research/r118c4at_source_holdout/INDEPENDENT_DAG.json) supplies analytic local equilibrium susceptibilities with8 targeted tests passing. It preserves the original equilibrium state and unsmoothed table join and does not claim the deferred dynamic atomic macro.
+
+## REC matched thermal and angular experiment (2026-12-02)
+
+PR-05C2C1B2B1E1C remains partially advanced. The [source comparison and matched finite20 graph trajectory](../research/rec_thermal_twopath_20261202/LOOP.md) quantify finite-shell rate differences and graph refinement on the shared material history. The [node delta](../research/rec_thermal_twopath_20261202/ORIGINAL_DAG_DELTA.json) records the exact scope and the outstanding source-ownership obligations.

@@ -1,0 +1,42 @@
+{
+  "original_node": "PR-05C2C1B2B1E1C",
+  "baseline": "946199bfb2fbc536779f9a946d721757d87df6eb",
+  "before": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "after": "PARTIAL_ADVANCE_NOT_ADMITTED",
+  "completed_original_nodes_delta": 0,
+  "bounded_work": "matched near-bath thermal/atomic source and 281/561 finite20 native evolution",
+  "additional_theory": "fixed-bath capture-energy variance and Galerkin absorption contraction",
+  "additional_implementation": "material-frame H continuum decomposition and directional collision evolution",
+  "tests_passed": 170,
+  "numerical_evidence": "C8.json",
+  "live_graph": {
+    "steps": 1150,
+    "last_x": 0.15666522477441175,
+    "last_T": 3027.8924193389953,
+    "last_dx_from_281": 7.355916475215718e-06,
+    "last_dT_from_281": 5.578893251367845e-06,
+    "max_dx_from_281": 9.663815304095102e-06,
+    "max_dT_from_281": 0.0006779805553378537,
+    "peak_T_minus_Tr": 0.07975701006580493,
+    "min_live_stock": 0.550618403396637,
+    "residual_max": {
+      "gas_res": 3.640540831035405e-15,
+      "thermal_K": 3.0104274628683925e-10,
+      "energy_eV_H": 4.982052469952158e-14,
+      "nres": 2.1067262462194983e-13,
+      "eres": 9.074224423620392e-10
+    }
+  },
+  "review": {
+    "rows": 1344,
+    "max_abs_pre_post": {
+      "ray": 2.6194324487249787e-16,
+      "mode": 4.579669976578771e-16
+    }
+  },
+  "unresolved": [
+    "Finite shell/table rate mismatch and unqualified infinite-shell error",
+    "Prescribed source radiation geometry and finite-epoch initialization",
+    "Source-consistent complete continuum and helium non-LTE feedback; full thermo-Einstein trajectory not admitted"
+  ]
+}
