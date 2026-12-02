@@ -46,3 +46,7 @@ Built the pinned Rust example in a fresh target directory; all 16 native source-
 ## C2. Equation to routines
 
 Atom::rates forms absorption probabilities with a transposed QSS solve. Inputs::rate is the distinct original rate interpolant; multiply cm³/s by 10^−6 to compare to SI. For the bath derivative compare direct atomic K (eV m³/s) with k_BT_m(3/2+r∂_r ln α)α. Cross sections use material::verner in m² and its 13.60 eV threshold, with normal_to_material_ray in frame.rs. Solver::run_model accepts finite shell choice, independently specified mesh and central graph grouping, and the same scale-factor sampling. Native geometry and the HMLA IC are inherited measured/prescribed controls.
+
+## C3. Discretization
+
+At fixed neutral column, angular nodes are split at the exact material-frame H threshold; integrate each side by Gauss–Legendre. Evaluate the full characteristic exponential raywise. Build the multiplication matrix by a separate contraction in orthonormal Legendre coordinates. Control exp(−A) action by scaling to row-sum norm ≤1 and an exponential-series remainder bound. Retain L and quadrature resolution as independent inputs; compare monopole and dipole, including finite-b slopes on a smooth cross-section interval. Atomic Laguerre integration and shell truncation are recorded separately.
