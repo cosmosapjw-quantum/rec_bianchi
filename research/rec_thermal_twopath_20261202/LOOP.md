@@ -50,3 +50,7 @@ Atom::rates forms absorption probabilities with a transposed QSS solve. Inputs::
 ## C3. Discretization
 
 At fixed neutral column, angular nodes are split at the exact material-frame H threshold; integrate each side by Gauss–Legendre. Evaluate the full characteristic exponential raywise. Build the multiplication matrix by a separate contraction in orthonormal Legendre coordinates. Control exp(−A) action by scaling to row-sum norm ≤1 and an exponential-series remainder bound. Retain L and quadrature resolution as independent inputs; compare monopole and dipole, including finite-b slopes on a smooth cross-section interval. Atomic Laguerre integration and shell truncation are recorded separately.
+
+## C4. Schedule and resources
+
+Fresh release target in /tmp, single-threaded jobs; at most one shell grid and one full 561-node run concurrently. Run shell N=20,32,40,48, order 128 and N48 orders 64/192, stored separately. Known graph 281 is the 1150-step finite20 run; compute 561 at identical gas start, clocks, mesh 16 and finite20. Mesh plus group are refined together, so this comparator is combined spatial/graph refinement. Save raw rows, errors and terminal states. Test layout includes the tracked Saha history fixture from rec_r3o. Numerical resource failure, if present, will be recorded as such.
