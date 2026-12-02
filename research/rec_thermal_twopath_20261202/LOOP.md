@@ -10,3 +10,7 @@ Ali-Haimoud & Hirata, arXiv:1006.1355v2 pp.3,5, Eqs.(2),(17): effective capture 
 ## R3. Observable definitions
 
 Take an H-only near-Maxwellian gas, nonrelativistic electrons with k_B T_m ≪ m_e c², fixed locally Planckian T_r and fixed finite shell set. β_T=1/(k_B T_m), energy E in eV. Define Z_i(β_T)=T_m^(3/2) α_i, mean capture energy m_i=K_i/α_i and W_i the nonnegative energy-resolved cross section including stimulation and successful cascade probability. This moment condition applies to successful capture; signed net photoheating has a distinct source owner. Local angular test has fixed neutral-H proper density column, fixed material speed v/c=b along tetrad z, axisymmetric unpolarized photons, no emission or scattering. It isolates the collision term.
+
+## R4. Competing representations
+
+(I) At fixed T_r, compare table and microscopic log-derivative (K_i/k_BT_mα_i−3/2)/r, r=T_m/T_r. (II) At fixed laboratory photon energy E_0, optical depth a(μ)=N_H D σ_H(D E_0), D=γ(1−bμ). Exact ray solution f(1,μ)=f_0(μ)e^(−a(μ)); Legendre coefficients y_l with basis sqrt(2l+1)P_l satisfy dy/ds=−A y, A_ij=<p_i a p_j>. For b=0, A=aI and every represented mode decays by the same exponential. For b>0 solve for angular crossing μ* before quadrature. Use f_0=1+P4/2 or isotropic independently, so omitted high modes can be probed.
