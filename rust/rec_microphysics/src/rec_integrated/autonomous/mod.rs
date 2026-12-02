@@ -9,6 +9,8 @@ mod atom;
 mod continuum;
 mod history;
 mod solver;
+mod thermal_twopath;
+pub use thermal_twopath::{AngularComparison, CaptureComparison, compare_absorption, compare_capture};
 pub use continuum::{continuum_audit, continuum_run, ff_cell_audit, moving_cell};
 pub use history::{actual_memory_audit, memory_audit, positive_history};
 pub use solver::{local_response_audit, reference_audit, run, run_finite, start_scan};

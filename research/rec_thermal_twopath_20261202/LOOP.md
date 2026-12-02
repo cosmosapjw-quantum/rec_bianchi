@@ -54,3 +54,7 @@ At fixed neutral column, angular nodes are split at the exact material-frame H t
 ## C4. Schedule and resources
 
 Fresh release target in /tmp, single-threaded jobs; at most one shell grid and one full 561-node run concurrently. Run shell N=20,32,40,48, order 128 and N48 orders 64/192, stored separately. Known graph 281 is the 1150-step finite20 run; compute 561 at identical gas start, clocks, mesh 16 and finite20. Mesh plus group are refined together, so this comparator is combined spatial/graph refinement. Save raw rows, errors and terminal states. Test layout includes the tracked Saha history fixture from rec_r3o. Numerical resource failure, if present, will be recorded as such.
+
+## C5. Rust two-path implementation
+
+Added the rec_thermal_twopath example and reusable compare_capture/compare_absorption API. Common input and outputs connect independently evolved harmonic absorption and directional attenuation. The direct finite-shell QSS computation has explicit quadrature validity, and preserves an absent canonical comparator above its domain. C5-build.log records successful release compilation.
