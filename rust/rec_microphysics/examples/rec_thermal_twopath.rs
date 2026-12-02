@@ -17,6 +17,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 );
             }
         }
+        Some("interpolate") if arg.len() == 2 => {
+            println!("r,i,alpha_rel,mean_rel,return_error_ev_m3_s");
+            for x in
+                rec_microphysics::rec_integrated::autonomous::compare_interpolation(20, 3028.0305)?
+            {
+                println!(
+                    "{:.16e},{},{:.16e},{:.16e},{:.16e}",
+                    x[0], x[1], x[2], x[3], x[4]
+                );
+            }
+        }
         Some("angle") if arg.len() == 2 => {
             println!("E,beta,p4,L,q,l,ray,mode");
             for (e, b) in [

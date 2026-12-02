@@ -184,3 +184,28 @@ pub fn compare_absorption(
         hierarchy: decay(&m, &initial)?,
     })
 }
+
+/// Direct quadrature versus the actual two-sided finite grid at the solver bath.
+/// Columns: ratio, channel, relative alpha, relative mean-energy, total signed
+/// return heat discrepancy in eV m^3/s. Return is shared across channels.
+pub fn compare_interpolation(shells: usize, tr_kelvin: f64) -> Result<Vec<[f64; 5]>> {
+    let mut inputs = Inputs::load();
+    inputs.finite = Some(super::atom::FiniteGrid::new(shells)?);
+    let direct = Atom::new(shells)?;
+    let mut rows = Vec::new();
+    for ratio in [0.99999, 1., 1.00001] {
+        let dm = direct.rates(tr_kelvin * ratio, tr_kelvin, 128)?;
+        let mesh = inputs.rate(KBN * tr_kelvin, ratio)?;
+        for j in 0..2 {
+            let mean = KB * tr_kelvin * ratio * (1.5 + ratio * mesh.d[j] / mesh.a[j]);
+            rows.push([
+                ratio,
+                j as f64,
+                mesh.a[j] * 1e-6 / dm.alpha[j] - 1.,
+                mean / (dm.k[j] / dm.alpha[j]) - 1.,
+                mesh.ret * 1e-6 - dm.ret,
+            ]);
+        }
+    }
+    Ok(rows)
+}

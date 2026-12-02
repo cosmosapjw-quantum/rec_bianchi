@@ -66,3 +66,7 @@ Ran complete Rust library and integration tests, including new isotropic attenua
 ## C7. Angular physical and atomic comparisons
 
 The common observer, basis, energy and neutral column give an exact rest-cell reference. At 20 eV, b=0.1 and a P4 initial anisotropy, the monopole difference falls from 8.84e−8 at L=2 to roundoff at L=8. At 13.7 eV b=.02 the H threshold partitions the angular sky, and L=48 retains an absolute monopole error 0.00631 on a signal 0.29375. The q=128 source-matched finite20/32/40 runs show monotone approach on both resolved capture channels at LTE. C7.json contains signed errors and independently evolved tangent values. The new local cell exercises one material operator on prescribed geometry.
+
+## C8. Finite graph, shell and temperature interpolation
+
+The paired 281/561 central graphs have identical full clock vectors, x, T and Tr at initialization. 1150 live updates per graph; the 281-node trajectory is pinned to the prior commit and the 561-node trajectory is recomputed here. C8.json records terminal and max signed/absolute deviations plus direct shell 20,32,40,48 and independent Laguerre orders 64,128,192 at N48. interpolation20.csv measures the source grid consumed by the coupled solver against independent direct quadrature for the same finite atom and bath. The global QSS approximation is a model assumption.
