@@ -26,3 +26,7 @@ The signed return difference has opposite signs on either side of r=1 (baseline 
 ## R7. Source-data discriminant
 
 probe.py uses the published 48-shell 64/128/192-point calculations, both resolved interface states. It compares a two-sided secant in temperature ratio to K_i/(k_BT_r α_i)−3/2 at r=1. The small secant bias includes the unequal positive/negative offsets. Measured values and maximum absolute error are in probe.json; the calculation rejects >2e−6. This independently recomputes a consequence of the rate model from frozen actual microscopic data, rather than rerunning its assembler.
+
+## R8. Decision
+
+Admit the conditional positive-measure identities and bounded projection contraction. Existing secants support source thermal-moment consistency; they do not validate canonical/finite-shell agreement. Preserve the canonical restriction r≤1, the finite atom's signed return, and the independent perturbative and directional angular routes. A measured discrepancy at finite shell cutoff or spectral order is an output. No numerical extrapolation establishes an infinite-shell limit.
