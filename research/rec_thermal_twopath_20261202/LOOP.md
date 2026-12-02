@@ -14,3 +14,7 @@ Take an H-only near-Maxwellian gas, nonrelativistic electrons with k_B T_m ≪ m
 ## R4. Competing representations
 
 (I) At fixed T_r, compare table and microscopic log-derivative (K_i/k_BT_mα_i−3/2)/r, r=T_m/T_r. (II) At fixed laboratory photon energy E_0, optical depth a(μ)=N_H D σ_H(D E_0), D=γ(1−bμ). Exact ray solution f(1,μ)=f_0(μ)e^(−a(μ)); Legendre coefficients y_l with basis sqrt(2l+1)P_l satisfy dy/ds=−A y, A_ij=<p_i a p_j>. For b=0, A=aI and every represented mode decays by the same exponential. For b>0 solve for angular crossing μ* before quadrature. Use f_0=1+P4/2 or isotropic independently, so omitted high modes can be probed.
+
+## R5. Positive measure and dissipation
+
+From the Maxwell factor and positive weights in R2, Z_i=C∫exp(−β_T E) W_i(dE) with C independent of T_m. Finite second exponential moment on an open temperature interval permits two differentiations: (ln Z_i)'=−m_i; (ln Z_i)''=〈E²〉−m_i². Thus dm_i/dT_m=Var(E)/(k_B T_m²)≥0, and d ln α_i/d ln T_m=−3/2 + m_i/(k_B T_m). Units are respectively eV/K and dimensionless. For angular amplitudes y, yᵀAy=〈a(Σp_l y_l)²〉≥0 so d||y||²/ds≤0. The exact directional exponential remains in [0,1] times f0. At finite L the previous norm statement alone does not enforce pointwise positivity. A fixed bounded collision operator requires neither an expansion law nor an FLRW-era switch.
