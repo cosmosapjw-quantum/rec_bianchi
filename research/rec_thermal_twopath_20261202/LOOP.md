@@ -2,3 +2,7 @@
 ## R1. Near-bath capture ownership and material-frame angular transport
 
 Base 946199bfb2fbc536779f9a946d721757d87df6eb includes dde4aeba, the REC two-lane handoff. Divergent f8edced9 exports a BASS table. Original PR-05C2C1B2B1E1C remains partial. Test the next obligation from NEXT.md: at fixed bath compare resolved 20/32/40/48 H shells against original HyRec on its actual rate domain; separate atomic quadrature from shell truncation. Run a matched native live 561-node graph refinement. Additional pure theory: susceptibility of successful capture and mode loss across a sharp material-frame photoionization threshold. These are bounded local and trajectory statements. Prior worktree remained dirty and locked worktree retained.
+
+## R2. Source equations and actual donor
+
+Ali-Haimoud & Hirata, arXiv:1006.1355v2 pp.3,5, Eqs.(2),(17): effective capture equals direct plus interior capture times probability of reaching interface. With radiative interior transitions at fixed bath, these probabilities are independent of electron temperature. This makes a positive common measure possible. Original HyRec table (atom.bin, load and rate) gives successful capture in cm³/s. Its return field is explicitly zero in the implementation, hence cannot furnish an independent signed-return measurement. Microscopic Atom::rates gives SI m³/s and energy rate eV m³/s. For the distinct angular problem consume the existing RKTE material-frame Doppler law in REC's MaterialVelocity and REI Verner coefficient; INPUTS/DONORS are at the baseline. https://arxiv.org/pdf/1006.1355
