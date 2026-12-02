@@ -38,3 +38,7 @@ Inputs: pinned atom.bin, T_r=3028.0305 K, r=0.99999,1,1.00001, 20/32/40/48 shell
 ## R10. Theory handoff
 
 The admissible matched quantity is the local source value or photon moments at fixed observer, column and IC. Atomic source mismatch cannot be explained by changing angular closure. Restore at this branch's R10 and replay python3 research/rec_thermal_twopath_20261202/probe.py. Next C1 takes an independently executed native reference sample and fixed input identity, C5 installs callable Rust routines, C7/C8 evaluate shell and angular/graph convergence. Original next-node obligations remain attached to PR-05C2C1B2B1E1C.
+
+## C1. Native baseline
+
+Built the pinned Rust example in a fresh target directory; all 16 native source-reference rows reproduce the previous byte-for-byte. inputs.sha256 fixes the atomic, geometry, history and both graph fixtures. Existing residual acceptance and 281-node finite20 trajectory are the baseline. Scope is diagnostic API, coupled finite-shell graph refinement and angular collision propagation.
