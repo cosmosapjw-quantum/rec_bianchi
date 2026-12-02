@@ -42,3 +42,7 @@ The admissible matched quantity is the local source value or photon moments at f
 ## C1. Native baseline
 
 Built the pinned Rust example in a fresh target directory; all 16 native source-reference rows reproduce the previous byte-for-byte. inputs.sha256 fixes the atomic, geometry, history and both graph fixtures. Existing residual acceptance and 281-node finite20 trajectory are the baseline. Scope is diagnostic API, coupled finite-shell graph refinement and angular collision propagation.
+
+## C2. Equation to routines
+
+Atom::rates forms absorption probabilities with a transposed QSS solve. Inputs::rate is the distinct original rate interpolant; multiply cm³/s by 10^−6 to compare to SI. For the bath derivative compare direct atomic K (eV m³/s) with k_BT_m(3/2+r∂_r ln α)α. Cross sections use material::verner in m² and its 13.60 eV threshold, with normal_to_material_ray in frame.rs. Solver::run_model accepts finite shell choice, independently specified mesh and central graph grouping, and the same scale-factor sampling. Native geometry and the HMLA IC are inherited measured/prescribed controls.
