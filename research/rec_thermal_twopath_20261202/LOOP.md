@@ -18,3 +18,7 @@ Take an H-only near-Maxwellian gas, nonrelativistic electrons with k_B T_m ≪ m
 ## R5. Positive measure and dissipation
 
 From the Maxwell factor and positive weights in R2, Z_i=C∫exp(−β_T E) W_i(dE) with C independent of T_m. Finite second exponential moment on an open temperature interval permits two differentiations: (ln Z_i)'=−m_i; (ln Z_i)''=〈E²〉−m_i². Thus dm_i/dT_m=Var(E)/(k_B T_m²)≥0, and d ln α_i/d ln T_m=−3/2 + m_i/(k_B T_m). Units are respectively eV/K and dimensionless. For angular amplitudes y, yᵀAy=〈a(Σp_l y_l)²〉≥0 so d||y||²/ds≤0. The exact directional exponential remains in [0,1] times f0. At finite L the previous norm statement alone does not enforce pointwise positivity. A fixed bounded collision operator requires neither an expansion law nor an FLRW-era switch.
+
+## R6. Boundary and sign audit
+
+The signed return difference has opposite signs on either side of r=1 (baseline SHELL48.csv): the log-moment proof cannot apply to it. At fixed r but changing T_r, cascading probabilities and stimulated factors vary, adding derivative terms. For monochromatic E0=χ and b→0, threshold support may have a discontinuous angular limit; derivative tests use 20 eV, away from threshold. For b≠0 away from that energy degeneracy cut only μ*∈(−1,1); b=0 needs no division by speed. RKK frame sign cross-check: for b>0 the counter-propagating ray μ=−1 has the largest material energy. Self-adjoint attenuation conserves neither photon number nor radiation energy alone, since matter absorbs them.
