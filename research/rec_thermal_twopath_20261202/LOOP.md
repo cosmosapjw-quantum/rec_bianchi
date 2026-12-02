@@ -62,3 +62,7 @@ Added the rec_thermal_twopath example and reusable compare_capture/compare_absor
 ## C6. Regression and domain checks
 
 Ran complete Rust library and integration tests, including new isotropic attenuation, frame reflection, transparent-cell, invalid input and independent common-tangent comparisons. An initial compile error located a sparse checkout omission: the tracked HEI_C_FIXTURE.tsv is used by an existing test. Restored its exact directory and reran at the same tolerances. See C6-tests.log and C6-first.log.
+
+## C7. Angular physical and atomic comparisons
+
+The common observer, basis, energy and neutral column give an exact rest-cell reference. At 20 eV, b=0.1 and a P4 initial anisotropy, the monopole difference falls from 8.84e−8 at L=2 to roundoff at L=8. At 13.7 eV b=.02 the H threshold partitions the angular sky, and L=48 retains an absolute monopole error 0.00631 on a signal 0.29375. The q=128 source-matched finite20/32/40 runs show monotone approach on both resolved capture channels at LTE. C7.json contains signed errors and independently evolved tangent values. The new local cell exercises one material operator on prescribed geometry.
