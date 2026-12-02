@@ -62,3 +62,21 @@ fn common_tangent_has_proper_normalization_and_collision_sign() {
         assert!(((p[1] - m[1]) / (2. * b) - expected).abs() < 2e-8);
     }
 }
+#[test]
+fn finite_column_times_zero_opacity_is_transparent_at_extreme_finite_column() {
+    let c = compare_absorption(0.5, 1., f64::MAX, 0., 4, 32).unwrap();
+    assert!((c.directional[0] - 1.).abs() < 1e-13);
+    assert!((c.hierarchy[0] - 1.).abs() < 1e-13);
+}
+#[test]
+fn exactly_at_threshold_tiny_nonzero_tilt_splits_the_sky() {
+    let e = 13.6;
+    let tau = 1e22 * verner(0, e).unwrap();
+    let rep = (-tau).exp();
+    for b in [-1e-20, 1e-20] {
+        let c = compare_absorption(b, e, 1e22, 0., 4, 48).unwrap();
+        assert!((c.directional[0] - (1. + rep) / 2.).abs() < 1e-13);
+    }
+    let c = compare_absorption(0., e, 1e22, 0., 4, 48).unwrap();
+    assert!((c.directional[0] - rep).abs() < 1e-13);
+}

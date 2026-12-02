@@ -55,7 +55,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
         }
-        _ => return Err("usage: rec_thermal_twopath atom SHELLS ORDER | angle".into()),
+        _ => {
+            return Err("usage: rec_thermal_twopath atom SHELLS ORDER | interpolate | angle".into());
+        }
     }
     Ok(())
 }

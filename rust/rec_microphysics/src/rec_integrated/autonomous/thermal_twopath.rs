@@ -7,9 +7,10 @@ use crate::rec_integrated::{
     material::{FIT, verner},
 };
 
-/// [T_r, T_m/T_r, interface, effective alpha, mean incident kinetic energy, return heat,
-/// canonical alpha, canonical mean incident energy]. SI m^3/s and eV; canonical
-/// fields are None above its tabulated domain.
+/// Per interface: effective alpha [m^3/s] and mean incident kinetic energy [eV].
+/// The total signed return energy across both interfaces [eV m^3/s] is repeated
+/// in each row. Canonical values are absent at T_m/T_r>1; overlap queries outside
+/// its tabulated radiation-temperature range return a domain error.
 pub struct CaptureComparison {
     pub ratio: f64,
     pub interface: usize,
@@ -72,6 +73,9 @@ fn basis(mu: f64, n: usize) -> Vec<f64> {
 /// has infinity norm <= ||term_k|| c/(k+1) / (1-c/(k+2)).
 fn decay(matrix: &[f64], initial: &[f64]) -> Result<Vec<f64>> {
     let n = initial.len();
+    if matrix.iter().any(|v| !v.is_finite()) {
+        return Err("non-finite angular attenuation matrix".into());
+    }
     let norm = matrix
         .chunks_exact(n)
         .map(|row| sum(row.iter().map(|v| v.abs())))
@@ -98,7 +102,10 @@ fn decay(matrix: &[f64], initial: &[f64]) -> Result<Vec<f64>> {
             let tail = term.iter().map(|x| x.abs()).fold(0_f64, f64::max) * c
                 / (k + 1) as f64
                 / (1. - c / (k + 2) as f64);
-            if tail <= 2e-15 / steps as f64 {
+            // In exact arithmetic the true PSD step contracts in L2. Bounding
+            // the local infinity-norm tail by tol/(steps*sqrt(n)) then bounds
+            // the accumulated L2 truncation error by tol, excluding roundoff.
+            if tail <= 2e-15 / (steps as f64 * (n as f64).sqrt()) {
                 converged = true;
                 break;
             }
@@ -139,13 +146,17 @@ pub fn compare_absorption(
         return Err("angular cell domain".into());
     }
     let velocity = MaterialVelocity::new([0., 0., beta]).map_err(|e| format!("{e:?}"))?;
-    let gamma = 1. / (1. - beta * beta).sqrt();
+    let gamma = velocity.gamma();
     if gamma * (1. + beta.abs()) * energy_ev > 50000. {
         return Err("Verner energy bound".into());
     }
+    // The sign of E' - chi equals the sign of E - chi/gamma - E*beta*mu.
+    // Rationalize 1-1/gamma to resolve an exactly-threshold ray at tiny tilt.
+    let threshold_offset =
+        (energy_ev - FIT[0]) + FIT[0] * beta * beta / (1. + velocity.inverse_gamma());
     let mut edges = vec![-1., 1.];
     if beta != 0. {
-        let split = (1. - FIT[0] / (gamma * energy_ev)) / beta;
+        let split = (threshold_offset / energy_ev) / beta;
         if (-1.0..1.).contains(&split) && split > -1. {
             edges.insert(1, split);
         }
@@ -164,7 +175,16 @@ pub fn compare_absorption(
             let ray = velocity
                 .normal_to_material_ray(energy_ev, [(1. - mu * mu).sqrt(), 0., mu])
                 .map_err(|e| format!("{e:?}"))?;
-            let depth = column_m2 * ray.doppler() * verner(0, ray.energy_material_ev())?;
+            let above_threshold = (-beta * mu).mul_add(energy_ev, threshold_offset) >= 0.;
+            let sigma = if above_threshold {
+                verner(0, ray.energy_material_ev().max(FIT[0]))?
+            } else {
+                0.
+            };
+            let depth = column_m2 * (ray.doppler() * sigma);
+            if !depth.is_finite() {
+                return Err("non-finite angular optical depth".into());
+            }
             let full = weight * (1. + p4 * p[4] / 3.) * (-depth).exp();
             for i in 0..n {
                 rays[i] += full * p[i];

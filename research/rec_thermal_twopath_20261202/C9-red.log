@@ -1,0 +1,33 @@
+   Compiling rec_microphysics v0.1.1 (/home/cosmosapjw/rec_thermal_twopath_20261202.wt/rust/rec_microphysics)
+    Finished `release` profile [optimized] target(s) in 0.46s
+     Running tests/thermal_twopath.rs (/tmp/rec_thermal_twopath_build_20261202/release/deps/thermal_twopath-f9f144baad9af971)
+
+running 6 tests
+test common_tangent_has_proper_normalization_and_collision_sign ... ok
+test invalid_inputs_and_nonpositive_occupation_refused ... ok
+test exactly_at_threshold_tiny_nonzero_tilt_splits_the_sky ... FAILED
+test finite_column_times_zero_opacity_is_transparent_at_extreme_finite_column ... FAILED
+test directional_threshold_reflects_and_transparent_cell_matches_initial ... ok
+test isotropic_opacity_exact_for_every_represented_initial_mode ... ok
+
+failures:
+
+---- exactly_at_threshold_tiny_nonzero_tilt_splits_the_sky stdout ----
+
+thread 'exactly_at_threshold_tiny_nonzero_tilt_splits_the_sky' (3656220) panicked at tests/thermal_twopath.rs:78:9:
+assertion failed: (c.directional[0] - (1. + rep) / 2.).abs() < 1e-13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- finite_column_times_zero_opacity_is_transparent_at_extreme_finite_column stdout ----
+
+thread 'finite_column_times_zero_opacity_is_transparent_at_extreme_finite_column' (3656221) panicked at tests/thermal_twopath.rs:68:5:
+assertion failed: (c.directional[0] - 1.).abs() < 1e-13
+
+
+failures:
+    exactly_at_threshold_tiny_nonzero_tilt_splits_the_sky
+    finite_column_times_zero_opacity_is_transparent_at_extreme_finite_column
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test thermal_twopath`
