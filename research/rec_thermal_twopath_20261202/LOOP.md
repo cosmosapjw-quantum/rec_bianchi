@@ -22,3 +22,7 @@ From the Maxwell factor and positive weights in R2, Z_i=C∫exp(−β_T E) W_i(d
 ## R6. Boundary and sign audit
 
 The signed return difference has opposite signs on either side of r=1 (baseline SHELL48.csv): the log-moment proof cannot apply to it. At fixed r but changing T_r, cascading probabilities and stimulated factors vary, adding derivative terms. For monochromatic E0=χ and b→0, threshold support may have a discontinuous angular limit; derivative tests use 20 eV, away from threshold. For b≠0 away from that energy degeneracy cut only μ*∈(−1,1); b=0 needs no division by speed. RKK frame sign cross-check: for b>0 the counter-propagating ray μ=−1 has the largest material energy. Self-adjoint attenuation conserves neither photon number nor radiation energy alone, since matter absorbs them.
+
+## R7. Source-data discriminant
+
+probe.py uses the published 48-shell 64/128/192-point calculations, both resolved interface states. It compares a two-sided secant in temperature ratio to K_i/(k_BT_r α_i)−3/2 at r=1. The small secant bias includes the unequal positive/negative offsets. Measured values and maximum absolute error are in probe.json; the calculation rejects >2e−6. This independently recomputes a consequence of the rate model from frozen actual microscopic data, rather than rerunning its assembler.
