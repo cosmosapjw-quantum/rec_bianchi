@@ -4,13 +4,16 @@
 //!
 //!   rec_early_history --history HISTORY.csv --z-emit Z [--z-end 0]
 //!       [--saha-dlna 0.005] [--n-h0-m3 X] [--t-cmb-k T] [--f-he F]
-//!       > table.tsv 2> report.json
+//!       [--columns eta|z] > table.tsv 2> report.json
+//!
+//! Redshift output includes supplied matter temperatures (Tm_K) and the declared
+//! equilibrium control on the Saha prefix. Both formats share the same event grid.
 //!
 //! HISTORY.csv has a header with columns `z` and `xe` (e.g. the committed
 //! `independent_integer_z_history.csv`). The report lists the join difference and
 //! the anchors a BASS run needs at emission: the hydrogen density and the Hubble
 //! rate of the REC reference cosmology (`rec_owned_history` constants).
-use rec_microphysics::saha::{Composition, bass_table};
+use rec_microphysics::saha::{Composition, HistoryCoordinate, bass_table_in_coordinate};
 use std::collections::BTreeMap;
 use std::{env, fs};
 
@@ -40,6 +43,7 @@ fn run() -> Result<(), String> {
             "n-h0-m3",
             "t-cmb-k",
             "f-he",
+            "columns",
         ]
         .contains(&key.as_str())
         {
@@ -79,6 +83,25 @@ fn run() -> Result<(), String> {
             .ok_or(format!("history lacks column {name}"))
     };
     let (cz, cx) = (column("z")?, column("xe")?);
+    let coordinate = match opt.get("columns").map(String::as_str).unwrap_or("eta") {
+        "eta" => HistoryCoordinate::Efold,
+        "z" => HistoryCoordinate::Redshift,
+        _ => return Err("--columns must be eta or z".into()),
+    };
+    if !(composition.n_h0_m3.is_finite()
+        && composition.n_h0_m3 > 0.0
+        && composition.t_cmb_k.is_finite()
+        && composition.t_cmb_k > 0.0
+        && (0.0..1.0).contains(&composition.f_he))
+    {
+        return Err("invalid physical composition or temperature".into());
+    }
+    let tc = if coordinate == HistoryCoordinate::Redshift {
+        column("Tm_K").ok()
+    } else {
+        None
+    };
+    let mut temperatures = Vec::new();
     let mut history = Vec::new();
     for (i, line) in lines.filter(|l| !l.trim().is_empty()).enumerate() {
         let f: Vec<&str> = line.split(',').collect();
@@ -89,16 +112,63 @@ fn run() -> Result<(), String> {
                 .parse::<f64>()
                 .map_err(|_| format!("invalid number on history row {}", i + 2))
         };
-        history.push((field(cz)?, field(cx)?));
+        let z = field(cz)?;
+        history.push((z, field(cx)?));
+        if let Some(c) = tc {
+            let temp = field(c)?;
+            if !(temp.is_finite() && temp > 0.0) {
+                return Err(format!(
+                    "invalid positive finite Tm_K on history row {}",
+                    i + 2
+                ));
+            }
+            temperatures.push((z, temp));
+        }
     }
-    let (table, report) = bass_table(z_emit, z_end, dlna, &history, &composition)?;
-    println!("eta\txe_per_H");
-    for (eta, xe) in &table {
-        println!("{eta:.17e}\t{xe:.17e}");
-    }
+    let (table, report) =
+        bass_table_in_coordinate(z_emit, z_end, dlna, &history, &composition, coordinate)?;
+    let format = match coordinate {
+        HistoryCoordinate::Efold => {
+            println!("eta\txe_per_H");
+            for (eta, xe) in &table {
+                println!("{eta:.17e}\t{xe:.17e}");
+            }
+            "eta"
+        }
+        HistoryCoordinate::Redshift => {
+            if report.saha_knots < table.len() && tc.is_none() {
+                return Err("supplied history needs Tm_K for --columns z".into());
+            }
+            temperatures.sort_by(|a, b| a.0.total_cmp(&b.0));
+            println!("z\txe_per_H\tT_b_K");
+            for (i, &(z, xe)) in table.iter().enumerate() {
+                let t = if i < report.saha_knots {
+                    composition.t_cmb_k * (1.0 + z)
+                } else {
+                    match temperatures.binary_search_by(|p| p.0.partial_cmp(&z).unwrap()) {
+                        Ok(j) => temperatures[j].1,
+                        Err(j) if j > 0 && j < temperatures.len() => {
+                            let (a, ta) = temperatures[j - 1];
+                            let (b, tb) = temperatures[j];
+                            let f = (z - a) / (b - a);
+                            (1.0 - f) * ta + f * tb
+                        }
+                        Err(_) => return Err("temperature outside supplied interval".into()),
+                    }
+                };
+                println!("{z:.17e}\t{xe:.17e}\t{t:.17e}");
+            }
+            "z"
+        }
+    };
+    let mass = if opt.contains_key("f-he") {
+        "explicit_He_to_H_number_ratio"
+    } else {
+        "Y_He_0.2454_He_to_H_mass_ratio_3.97153"
+    };
     let a1 = 1.0 + z_emit;
     eprintln!(
-        "{{\"schema\":\"rec.r153.early_history/1\",\"z_emit\":{z_emit:e},\"z_end\":{z_end:e},\"z_join\":{},\"jump_at_join\":{:e},\"saha_knots\":{},\"history_knots\":{},\"xe_emit\":{:.17e},\"xe_end\":{:.17e},\"full_ionization_xe\":{:.17e},\"n_h0_m3\":{:.17e},\"t_cmb_k\":{:.17e},\"f_he\":{:.17e},\"n_h_emit_m3\":{:.17e},\"t_emit_k\":{:.17e},\"reference_h_emit_s\":{:.17e}}}",
+        "{{\"schema\":\"rec.r153.early_history/1\",\"columns\":\"{format}\",\"clock\":\"N=ln[(1+z_emit)/(1+z)];z=a_ref/a-1\",\"xe_definition\":\"proper_n_e/proper_n_H\",\"Tb_unit\":\"K\",\"history_provider\":\"supplied_history\",\"prefix_provider\":\"saha_equilibrium\",\"history_interpolation\":\"linear_in_z_exact_interior_knots\",\"mass_convention\":\"{mass}\",\"z_emit\":{z_emit:e},\"z_end\":{z_end:e},\"z_join\":{},\"jump_at_join\":{:e},\"saha_knots\":{},\"history_knots\":{},\"xe_emit\":{:.17e},\"xe_end\":{:.17e},\"full_ionization_xe\":{:.17e},\"n_h0_m3\":{:.17e},\"t_cmb_k\":{:.17e},\"f_he\":{:.17e},\"n_h_emit_m3\":{:.17e},\"t_emit_k\":{:.17e},\"reference_h_emit_s\":{:.17e}}}",
         report
             .z_join
             .map_or("null".to_string(), |z| format!("{z:e}")),
