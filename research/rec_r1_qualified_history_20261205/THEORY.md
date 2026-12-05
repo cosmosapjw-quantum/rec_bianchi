@@ -1,3 +1,7 @@
 # REC.R1 and finite-history optical readout
 
 The native selected tip is 5a9dc51fa18fd85c5642086262cd858ab4a57778 (tree 9dba23eb8c16676e06f491ab76fe42eda01935b8). Its science parent 72ff20db50548eb7b2717eecc57ab0bd220b98fc has tree c6397aa3a878236db5ab64899cce0c97cf789969. The unchanged original PR-05C2C1B2B1E1C owner swap has zero newly admitted original nodes. This branch takes REC.R1 only. The source of the history, the physical clock, and the interpolation rule determine the observable reconstructed from a table. An independent theory question asks how uncertainty in interpolation of x_e changes optical transmission under an arbitrary supplied expansion and ray history.
+
+## R2 · trace equilibrium, supplied and evolved providers
+
+Dossier XIV (tex blob a060b5b17be651927c0670f95f46049edea750bd) and the native plan distinguish the three providers. The default file exporter blob 12c7797f11b757e05ce7c5dfbdbdf5923c3154dc consumes supplied x_e=proper n_e/n_H and prepends an ideal Saha equilibrium control only when requested above its top. rec_owned_history (blob 67088c7f7a881e87dd8a7da543f7e3e789c513be) separately evolves reduced H/Tm on prescribed LRS-I with neutral He. The supplied 8001-row history has SHA256 c7c113af50fd49e7937a3bfef15ac2e295fe51cc161e83196bc921e0f02c98ce. Its provenance survives format changes. R160 f8edced996c12efa2084ba36af3b7858a038fdee changes the exporter alone relative to b4e5017f0700fab4682c903fec8dae453836f406.
