@@ -204,6 +204,32 @@ pub fn bass_table(
     history: &[(f64, f64)],
     composition: &Composition,
 ) -> Result<(Vec<(f64, f64)>, JoinReport), String> {
+    bass_table_in_coordinate(
+        z_emit,
+        z_end,
+        saha_dlna,
+        history,
+        composition,
+        HistoryCoordinate::Efold,
+    )
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum HistoryCoordinate {
+    Efold,
+    Redshift,
+}
+
+/// Build both export formats from the original event redshifts.
+/// Supplied rows retain their original redshifts and equilibrium ownership is counted at assembly.
+pub fn bass_table_in_coordinate(
+    z_emit: f64,
+    z_end: f64,
+    saha_dlna: f64,
+    history: &[(f64, f64)],
+    composition: &Composition,
+    coordinate: HistoryCoordinate,
+) -> Result<(Vec<(f64, f64)>, JoinReport), String> {
     if !(z_emit.is_finite() && z_end.is_finite() && z_end >= 0.0 && z_emit > z_end)
         || !(saha_dlna.is_finite() && saha_dlna > 0.0)
     {
@@ -226,6 +252,10 @@ pub fn bass_table(
         return Err("history does not reach the requested final redshift".into());
     }
     let eta = |z: f64| ((1.0 + z_emit) / (1.0 + z)).ln();
+    let chart = |z: f64| match coordinate {
+        HistoryCoordinate::Efold => eta(z),
+        HistoryCoordinate::Redshift => z,
+    };
     let interpolate = |z: f64| -> f64 {
         // Linear in z between the two neighbouring history rows (descending order).
         let i = hist
@@ -237,22 +267,31 @@ pub fn bass_table(
     let mut out = Vec::new();
     let mut saha_knots = 0;
     let (z_join, jump) = if z_emit > z_top {
-        let span = ((1.0 + z_emit) / (1.0 + z_top)).ln();
+        let span = ((1.0 + z_emit) / (1.0 + z_top.max(z_end))).ln();
         let steps = (span / saha_dlna).ceil().max(1.0) as usize;
         for k in 0..steps {
             let z = (1.0 + z_emit) * (-span * k as f64 / steps as f64).exp() - 1.0;
             let state = composition
                 .at_redshift(z)
                 .map_err(|e| format!("Saha prefix at z = {z}: {e:?}"))?;
-            out.push((if k == 0 { 0.0 } else { eta(z) }, state.xe));
+            out.push((chart(if k == 0 { z_emit } else { z }), state.xe));
             saha_knots += 1;
         }
-        let at_join = composition
-            .at_redshift(z_top)
-            .map_err(|e| format!("Saha at the join: {e:?}"))?;
-        (Some(z_top), at_join.xe - hist[0].1)
+        if z_end > z_top {
+            let end = composition
+                .at_redshift(z_end)
+                .map_err(|e| format!("Saha at the final event: {e:?}"))?;
+            out.push((chart(z_end), end.xe));
+            saha_knots += 1;
+            (None, 0.0)
+        } else {
+            let at_join = composition
+                .at_redshift(z_top)
+                .map_err(|e| format!("Saha at the join: {e:?}"))?;
+            (Some(z_top), at_join.xe - hist[0].1)
+        }
     } else {
-        out.push((0.0, interpolate(z_emit)));
+        out.push((chart(z_emit), interpolate(z_emit)));
         (None, 0.0)
     };
     let mut history_knots = 0;
@@ -260,15 +299,18 @@ pub fn bass_table(
         if *z >= z_emit || *z < z_end {
             continue;
         }
-        out.push((eta(*z), *x));
+        out.push((chart(*z), *x));
         history_knots += 1;
     }
-    if hist.iter().all(|(z, _)| *z != z_end) {
-        out.push((eta(z_end), interpolate(z_end)));
+    if z_end <= z_top && hist.iter().all(|(z, _)| *z != z_end) {
+        out.push((chart(z_end), interpolate(z_end)));
         history_knots += 1;
     }
-    if out.windows(2).any(|w| !(w[1].0 > w[0].0)) {
-        return Err("early history produced non-increasing eta".into());
+    if out.windows(2).any(|w| match coordinate {
+        HistoryCoordinate::Efold => !(w[1].0 > w[0].0),
+        HistoryCoordinate::Redshift => !(w[1].0 < w[0].0),
+    }) {
+        return Err("early history produced nonmonotone coordinates".into());
     }
     let report = JoinReport {
         z_join,
