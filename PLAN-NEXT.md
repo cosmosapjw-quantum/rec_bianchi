@@ -1,0 +1,27 @@
+# REC_BIANCHI next development entry
+
+기준일: 2026-12-05 (Asia/Seoul).
+
+현재 공동 개발계획은 [RKTE 공동 개발계획](docs/plans/2026-12-05-rkte-co-development.md)이며, 이론과 전제는 [Dossier XIV](docs/dossier/Dossier_XIV_REC_RKTE_Extension.tex)에 있다. BASS 저장소의 공동 DAG가 세 repo의 branch/worktree와 exchange 의존을 조정하되 REC는 자체 원자·복사·열 진화의 소유자다.
+
+과학 기준은 `research/rec-thermal-twopath-20261202`의 `72ff20db50548eb7b2717eecc57ab0bd220b98fc`이다. 원래 `PR-05C2C1B2B1E1C`는 `PARTIAL_ADVANCE_NOT_ADMITTED`이고 completed-node delta는 0이다. 최신 native 경로의 부분 성과와 이 원래 admission 의무를 함께 읽는다.
+
+## 즉시 착수 가능한 작업
+
+1. **REC.R1** — 최신 source/provider identity를 고정하고 R160의 별도 `--columns z` exporter를 검토한다. 현재 baseline에 이미 들어 있다고 가정하지 않는다. Legacy eta/xe 출력과 supplied-history provenance를 보존한다.
+2. **REC.R3** — 고정 bath와 같은 초기조건에서 원자 포획·열원의 source matching을 진행한다. 현행 N48/q192 차이와 281/561 graph 차이는 서로 다른 오차이며, 무조건 같은 종류로 합치지 않는다.
+
+두 과제는 BASS 전체 solver 완료에 의존하지 않는다. 이후 R2 clock/exchange, R4 spectral closure, R5 causal history를 연결하고 R7의 실제 single-owner forward residual을 완성한다. R6 goal adjoint는 별도 과제이며 모든 forward 개발을 기다리게 하는 포괄적인 gate가 아니다.
+
+## 검증과 실행 범위
+
+가장 작은 기존 clock API 확인 명령은 다음과 같다. 이 진입문서의 작성 자체로 실행 결과를 주장하지 않는다.
+
+```sh
+cargo test --release --locked --manifest-path rust/rec_microphysics/Cargo.toml --test frame ray_and_worldline_factors_scale_distinct_sources -- --exact
+```
+
+R160 export를 실제 변경할 때에는 계획에 지정된 기존 `r153_saha` join test와 새 export fixture를 확인한다. 계획 수립을 이유로 전체 원자·all-Bianchi·CMB 캠페인을 반복하지 않는다.
+
+독립 runtime 계약은 [REC_RUNTIME_OWNERSHIP](docs/REC_RUNTIME_OWNERSHIP.md), 원래 12개 PR 목표는 [ROADMAP_12PR](docs/ROADMAP_12PR.md), owner swap은 [split-domain plan](docs/PR05C2C1B2B1E1C_SPLIT_DOMAIN_REPLACEMENT_PLAN.md)을 따른다. 새로운 모든 science task는 **planned**이며 기존 rate tables, precision, tolerances와 historical failure/admission 기록은 유지한다.
+
