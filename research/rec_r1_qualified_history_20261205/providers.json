@@ -1,0 +1,53 @@
+{
+  "scope": "REC.R1",
+  "sources": {
+    "plan": {
+      "commit": "5a9dc51fa18fd85c5642086262cd858ab4a57778",
+      "tree": "9dba23eb8c16676e06f491ab76fe42eda01935b8"
+    },
+    "science": {
+      "commit": "72ff20db50548eb7b2717eecc57ab0bd220b98fc",
+      "tree": "c6397aa3a878236db5ab64899cce0c97cf789969"
+    },
+    "native_predecessor": {
+      "commit": "946199bfb2fbc536779f9a946d721757d87df6eb",
+      "tree": "0941bdc0812646bb3293aeac78c0d7bbbb1905dd"
+    },
+    "donor": {
+      "commit": "f8edced996c12efa2084ba36af3b7858a038fdee",
+      "tree": "1c8af2be69f7e73cb1afc252a513ad8b56896c63"
+    },
+    "donor_parent": {
+      "commit": "b4e5017f0700fab4682c903fec8dae453836f406",
+      "tree": "d92c2409037a16603d08df58b0989cefdeb90ebf"
+    }
+  },
+  "donor_delta": [
+    "rust/rec_microphysics/src/bin/rec_early_history.rs"
+  ],
+  "exporter_blobs": {
+    "plan": "12c7797f11b757e05ce7c5dfbdbdf5923c3154dc",
+    "donor": "c46b4f38cfec8903958c8a4136fb83376f6dffe4",
+    "donor_parent": "12c7797f11b757e05ce7c5dfbdbdf5923c3154dc"
+  },
+  "fixture": {
+    "path": "research/rec_r3o_grid_frontiers_20261019/reused_h_trace_001/producer_inputs/independent_integer_z_history.csv",
+    "sha256": "c7c113af50fd49e7937a3bfef15ac2e295fe51cc161e83196bc921e0f02c98ce",
+    "git_blob": "2b85fb3cb4f1a95ac756e9b7bde7e2c018f1d12c"
+  },
+  "providers": {
+    "supplied_history": {
+      "entry": "rec_early_history",
+      "ownership": "input kinetic history at and below top supplied z"
+    },
+    "saha_equilibrium": {
+      "entry": "rec_early_history",
+      "ownership": "upper equilibrium prefix; thermal anchor T0(1+z)"
+    },
+    "independently_evolved": {
+      "entry": "rec_owned_history",
+      "source_blob": "67088c7f7a881e87dd8a7da543f7e3e789c513be",
+      "scope": "bounded prescribed LRS-I neutral-He reduced hydrogen kinetics; outside this exporter"
+    }
+  }
+}
