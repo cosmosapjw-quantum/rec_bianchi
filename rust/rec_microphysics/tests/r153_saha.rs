@@ -163,3 +163,96 @@ fn early_table_joins_without_smoothing_and_keeps_history_knots() {
     assert!(bass_table(10.0, 20.0, 0.005, &hist, &c).is_err());
     assert!(bass_table(1e5, 0.0, 0.0, &hist, &c).is_err());
 }
+
+#[test]
+fn redshift_cli_qualifies_temperature_ownership_and_clock() {
+    use std::{fs, process::Command};
+    let dir = std::env::temp_dir().join(format!("rec_r1_export_{}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("history.csv");
+    let run = |args: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_rec_early_history"))
+            .arg("--history")
+            .arg(&file)
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    fs::write(&file, "z,xe,Tm_K\n0,0.01,17\n5,1.05,123\n").unwrap();
+    // z=5 sits at a reverse-log upward roundoff for z_emit=10 on this fixture.
+    let result = run(&["--z-emit", "10", "--columns", "z"]);
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let rows = String::from_utf8(result.stdout).unwrap();
+    let parsed: Vec<Vec<f64>> = rows
+        .lines()
+        .skip(1)
+        .map(|l| l.split('\t').map(|c| c.parse().unwrap()).collect())
+        .collect();
+    assert_eq!(parsed[0], vec![10., parsed[0][1], 2.7255 * 11.]);
+    assert_eq!(parsed[parsed.len() - 2], vec![5., 1.05, 123.]);
+    assert_eq!(parsed.last().unwrap(), &vec![0., 0.01, 17.]);
+    let report = String::from_utf8(result.stderr).unwrap();
+    for field in [
+        "supplied_history",
+        "saha_equilibrium",
+        "proper_n_e/proper_n_H",
+        "N=ln[(1+z_emit)/(1+z)]",
+        "linear_in_z_exact_interior_knots",
+        "Y_He_0.2454_He_to_H_mass_ratio_3.97153",
+    ] {
+        assert!(report.contains(field), "{field}: {report}");
+    }
+    let clipped = run(&[
+        "--z-emit",
+        "4",
+        "--z-end",
+        "1",
+        "--columns",
+        "z",
+        "--f-he",
+        "0.09",
+    ]);
+    assert!(clipped.status.success());
+    assert!(
+        String::from_utf8(clipped.stderr)
+            .unwrap()
+            .contains("explicit_He_to_H_number_ratio")
+    );
+    let rows = String::from_utf8(clipped.stdout).unwrap();
+    let temps: Vec<f64> = rows
+        .lines()
+        .skip(1)
+        .map(|l| l.split('\t').nth(2).unwrap().parse().unwrap())
+        .collect();
+    assert!((temps[0] - 101.8).abs() < 2e-14 && (temps[1] - 38.2).abs() < 2e-14);
+
+    fs::write(&file, "z,xe\n0,0.01\n5,1.05\n").unwrap();
+    let legacy = run(&["--z-emit", "10"]);
+    let explicit = run(&["--z-emit", "10", "--columns", "eta"]);
+    assert!(legacy.status.success() && explicit.status.success());
+    assert_eq!(legacy.stdout, explicit.stdout);
+    let missing = run(&["--z-emit", "10", "--columns", "z"]);
+    assert!(!missing.status.success() && missing.stdout.is_empty());
+    assert!(String::from_utf8(missing.stderr).unwrap().contains("Tm_K"));
+    let pure = run(&["--z-emit", "10", "--z-end", "7", "--columns", "z"]);
+    assert!(pure.status.success());
+    let end = String::from_utf8(pure.stdout).unwrap();
+    let last: Vec<f64> = end
+        .lines()
+        .last()
+        .unwrap()
+        .split('\t')
+        .map(|x| x.parse().unwrap())
+        .collect();
+    assert_eq!((last[0], last[2]), (7.0, 2.7255 * 8.0));
+    for bad in ["NaN", "-1", "inf"] {
+        fs::write(&file, format!("z,xe,Tm_K\n0,0.01,{bad}\n5,1.05,123\n")).unwrap();
+        let result = run(&["--z-emit", "10", "--columns", "z"]);
+        assert!(!result.status.success() && result.stdout.is_empty());
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
