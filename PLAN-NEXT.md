@@ -6,6 +6,10 @@
 
 과학 기준은 `research/rec-thermal-twopath-20261202`의 `72ff20db50548eb7b2717eecc57ab0bd220b98fc`이다. 원래 `PR-05C2C1B2B1E1C`는 `PARTIAL_ADVANCE_NOT_ADMITTED`이고 completed-node delta는 0이다. 최신 native 경로의 부분 성과와 이 원래 admission 의무를 함께 읽는다.
 
+## 현재와 후속 개발의 수치 엔진
+
+이제 최종 물리·적분·축약·과학 검증·성능 측정은 Rust에서 실행한다. Python은 선택적 입력·호출·표시 프런트엔드만 담당한다. 각 노드에서 연속 데이터 배치, SIMD 적용 지점과 병렬 가능한 독립 축, 작은 문제의 직렬 경로, 같은 정확도의 비용과 메모리를 실제로 점검한다. 적분기 분기는 동일 RHS의 강성·오차·연산량에 따른다. [Rust 실행 계약](research/rec_r1_qualified_history_20261205/RUST_RUNTIME.md)과 [네이티브 재현 명령](research/rec_r1_qualified_history_20261205/CONTINUE.md)을 잇는다.
+
 ## 현 브랜치의 REC.R1 실행 결과
 
 2026-12-05 REC.R1의 provider 및 export 조건을 충족했다. 8,001개 원본 (z, x_e, T_m) knot와 45개의 평형 prefix를 대조했고 기존 eta 출력의 byte identity를 확인했다. 재실행 명령, 다음 노드와 원래 owner-swap 상태는 [현지 인계](research/rec_r1_qualified_history_20261205/CONTINUE.md)에 있다. 아래는 선행 dossier를 작성했을 당시의 초기 wave다.

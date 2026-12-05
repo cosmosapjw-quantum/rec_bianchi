@@ -24,7 +24,7 @@ Independent route: dP/dt=-b x P. Subtract a second equation with the same b and 
 
 ## R7 · execute finite chart and convexity witnesses
 
-The exact rational controls in theory_witness.py test a nonlinear chart z=2/(1+t)-1, t in [0,1], opacity=(1+t)^2 per unit test time. Both charts integrate to 7/3. A chord in t integrates to 5/2, giving error 1/6 below 1/4. With a dimensionless stock exactly affine in z, rebuilding the chord in t changes the midpoint (1/3 versus 1/2). Separate finite-precision witnesses demonstrate that temperature at the upper join must be selected using ownership recorded when building rows. See theory_witness.json for executed counts.
+The exact rational controls in the archived C10 theory_witness.py (active replay: rec_r1_replay controls) test a nonlinear chart z=2/(1+t)-1, t in [0,1], opacity=(1+t)^2 per unit test time. Both charts integrate to 7/3. A chord in t integrates to 5/2, giving error 1/6 below 1/4. With a dimensionless stock exactly affine in z, rebuilding the chord in t changes the midpoint (1/3 versus 1/2). Separate finite-precision witnesses demonstrate that temperature at the upper join must be selected using ownership recorded when building rows. See theory_witness.json for executed counts.
 
 ## R8 · admit conditional estimates and isolate the donor defect
 

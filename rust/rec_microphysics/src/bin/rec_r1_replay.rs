@@ -167,6 +167,35 @@ fn export(source: &str, produced: &str) -> Result<(), String> {
 }
 fn controls() -> Result<(), String> {
     let unit = History::new(vec![(0., 1.), (1., 1.)]).unwrap();
+    let declared_weights: Vec<_> = (0..256).map(|k| k as f64 / 127.).collect();
+    let mut affine = vec![0.; declared_weights.len()];
+    unit.constant_batch(&declared_weights, &mut affine)
+        .map_err(|e| format!("{e:?}"))?;
+    if affine != declared_weights {
+        return Err("affine SIMD lane".into());
+    }
+    let exponential = unit
+        .adaptive(|t| (8. * (t - 1.)).exp(), 1e-11, 2000)
+        .unwrap();
+    if (exponential.tau + (-8f64).exp_m1() / 8.).abs() > 1e-11 || exponential.subdivisions == 0 {
+        return Err("adaptive exponential witness".into());
+    }
+    let mut pairs = 0;
+    let mut crossed = 0;
+    for emit in [10u32, 100, 1000, 10000, 100000] {
+        for join in 1..9000.min(emit) {
+            pairs += 1;
+            let a = 1. + f64::from(emit);
+            let z = f64::from(join);
+            if a * (-(a / (1. + z)).ln()).exp() - 1. > z {
+                crossed += 1;
+            }
+        }
+    }
+    if crossed == 0 {
+        return Err("missing floating-point boundary witness".into());
+    }
+
     let w = |t: f64| ((0..5).map(|k| t - k as f64 / 4.).product::<f64>()).powi(2);
     let unsplit = unit.adaptive(w, 1e-12, 10000).unwrap();
     let h = History::new(vec![(0., 1.), (0.125, 1.), (1., 1.)]).unwrap();
@@ -201,13 +230,15 @@ fn controls() -> Result<(), String> {
         return Err("chart or chord bound".into());
     }
     println!(
-        "{{\"unresolved_tau\":{},\"unresolved_indicator\":{},\"exact_fraction\":\"5/1419264\",\"resolved_tau\":{:.17e},\"time_chart\":{:.17e},\"redshift_chart\":{:.17e},\"chord_error\":{:.17e},\"bound\":0.25}}",
+        "{{\"affine_lanes\":256,\"exponential_tau\":{exp_tau:.17e},\"exponential_splits\":{exp_splits},\"roundoff_pairs\":{pairs},\"upward_roundoff\":{crossed},\"unresolved_tau\":{},\"unresolved_indicator\":{},\"exact_fraction\":\"5/1419264\",\"resolved_tau\":{:.17e},\"time_chart\":{:.17e},\"redshift_chart\":{:.17e},\"chord_error\":{:.17e},\"bound\":0.25}}",
         unsplit.tau,
         unsplit.indicator,
         resolved.tau,
         t.tau,
         z.tau,
-        2.5 - t.tau
+        2.5 - t.tau,
+        exp_tau = exponential.tau,
+        exp_splits = exponential.subdivisions
     );
     Ok(())
 }
