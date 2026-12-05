@@ -9,3 +9,7 @@ Dossier XIV (tex blob a060b5b17be651927c0670f95f46049edea750bd) and the native p
 ## R3 · specify the photon worldline and chart domains
 
 Use (-,+,+,+), SI proper densities, normal-observer path time t_n [s] and proper matter velocity relative to this observer. Along a specified null ray e set D=gamma(1-beta.e)>0 and b=c sigma_T n_H D [1/s] in the cold Thomson regime. Define tau=integral b x_e dt_n and transmission P=exp(-tau) for extinction of the incident ray. This is an optical readout, without in-scattering/emission, and requires an independently supplied trajectory b(t), not just x_e(z). The reference export chart uses a label z_a=a_ref/a-1 and N=ln[(1+z_emit)/(1+z_a)] on a monotone segment. The direction-dependent observed photon redshift in anisotropic transport requires separate data.
+
+## R4 · derive coordinate covariance and select original knot representation
+
+Use dN=H dt_n and dz_a=-(1+z_a)H dt_n with H=d ln a/dt_n. On expansion tau=integral_(N0)^N1 b x_e dN/H = integral_(z_end)^(z_emit) b x_e dz_a/[(1+z_a)H]. Across a change of sign use oriented branches or proper time. Reparametrizing the identical continuous interpolant preserves tau. Interpolating the same knots afresh in a nonlinear coordinate generally changes it. Keep the exact original z knots (and calculate N from them once) for the three-column export. Decoding a rounded logarithm for provider ownership at a sharp join can misclassify the join itself.
