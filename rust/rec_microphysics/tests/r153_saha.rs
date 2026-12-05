@@ -256,3 +256,10 @@ fn redshift_cli_qualifies_temperature_ownership_and_clock() {
     }
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn endpoint_start_preserves_an_exact_near_neutral_stock() {
+    let h = [(0.0, 1.0), (5.0, 1e-17)];
+    let (rows, _) = bass_table(5.0, 0.0, 0.01, &h, &Composition::rec_reference()).unwrap();
+    assert_eq!(rows[0], (0.0, 1e-17));
+}

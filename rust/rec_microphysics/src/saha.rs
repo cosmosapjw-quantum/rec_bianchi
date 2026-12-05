@@ -291,7 +291,14 @@ pub fn bass_table_in_coordinate(
             (Some(z_top), at_join.xe - hist[0].1)
         }
     } else {
-        out.push((chart(z_emit), interpolate(z_emit)));
+        // The top event lands on the upper endpoint of the first stencil.
+        // Returning its stored value avoids cancellation near neutrality.
+        let initial = if z_emit == z_top {
+            hist[0].1
+        } else {
+            interpolate(z_emit)
+        };
+        out.push((chart(z_emit), initial));
         (None, 0.0)
     };
     let mut history_knots = 0;
