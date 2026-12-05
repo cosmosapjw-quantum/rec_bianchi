@@ -21,3 +21,7 @@ Suppose each original chart cell [z_i,z_(i+1)] has x_e twice continuously differ
 ## R6 · cross-check the propagation estimate by variation of constants
 
 Independent route: dP/dt=-b x P. Subtract a second equation with the same b and initial P=1, and use the integrating factor to get P(T)-Ptilde(T)=-integral exp[-integral_t^T b x] b(t)(x-xtilde)(t)Ptilde(t)dt. With nonnegative absorption the factors lie in [0,1], giving the same unit-Lipschitz inequality |delta P|<=integral b |delta x| dt. Zero opacity and exact chord give zero error. Material proper-time scalar rates scale differently from ray extinction, so a universal 1/gamma substituted into b would already fail for parallel and opposite rays at fixed beta. All terms in tau, its estimate, and P are dimensionless.
+
+## R7 · execute finite chart and convexity witnesses
+
+The exact rational controls in theory_witness.py test a nonlinear chart z=2/(1+t)-1, t in [0,1], opacity=(1+t)^2 per unit test time. Both charts integrate to 7/3. A chord in t integrates to 5/2, giving error 1/6 below 1/4. With a dimensionless stock exactly affine in z, rebuilding the chord in t changes the midpoint (1/3 versus 1/2). Separate finite-precision witnesses demonstrate that temperature at the upper join must be selected using ownership recorded when building rows. See theory_witness.json for executed counts.
