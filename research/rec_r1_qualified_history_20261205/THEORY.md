@@ -1,0 +1,3 @@
+# REC.R1 and finite-history optical readout
+
+The native selected tip is 5a9dc51fa18fd85c5642086262cd858ab4a57778 (tree 9dba23eb8c16676e06f491ab76fe42eda01935b8). Its science parent 72ff20db50548eb7b2717eecc57ab0bd220b98fc has tree c6397aa3a878236db5ab64899cce0c97cf789969. The unchanged original PR-05C2C1B2B1E1C owner swap has zero newly admitted original nodes. This branch takes REC.R1 only. The source of the history, the physical clock, and the interpolation rule determine the observable reconstructed from a table. An independent theory question asks how uncertainty in interpolation of x_e changes optical transmission under an arbitrary supplied expansion and ray history.
