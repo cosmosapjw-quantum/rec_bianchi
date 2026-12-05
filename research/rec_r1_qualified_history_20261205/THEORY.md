@@ -13,3 +13,7 @@ Use (-,+,+,+), SI proper densities, normal-observer path time t_n [s] and proper
 ## R4 · derive coordinate covariance and select original knot representation
 
 Use dN=H dt_n and dz_a=-(1+z_a)H dt_n with H=d ln a/dt_n. On expansion tau=integral_(N0)^N1 b x_e dN/H = integral_(z_end)^(z_emit) b x_e dz_a/[(1+z_a)H]. Across a change of sign use oriented branches or proper time. Reparametrizing the identical continuous interpolant preserves tau. Interpolating the same knots afresh in a nonlinear coordinate generally changes it. Keep the exact original z knots (and calculate N from them once) for the three-column export. Decoding a rounded logarithm for provider ownership at a sharp join can misclassify the join itself.
+
+## R5 · bound optical impact of supplying an interpolated history
+
+Suppose each original chart cell [z_i,z_(i+1)] has x_e twice continuously differentiable, both tabulated endpoints exact and |x_e''|<=M_i in that chart. Its chord L_i has x_e-L_i=x_e''(xi)(z-z_i)(z-z_(i+1))/2, hence |x_e-L_i|<=M_i h_i^2/8. Split any physical discontinuity or derivative break, including the Saha junction, before applying this bound. For B_i=integral_cell b dt_n, positivity gives |delta tau|<=sum_i B_i M_i h_i^2/8. If endpoint absolute errors are e_i, convex interpolation adds B_i max(e_i,e_(i+1)). Both taus are nonnegative, hence |delta P|<=exp(-min(tau,tau_tilde)) |delta tau| by the mean value theorem. Finite data alone do not identify M_i. These formulas separate source, interpolation and time quadrature errors.
