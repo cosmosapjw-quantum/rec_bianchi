@@ -217,17 +217,18 @@ fn redshift_cli_qualifies_temperature_ownership_and_clock() {
         "0.09",
     ]);
     assert!(clipped.status.success());
-    assert!(
-        String::from_utf8(clipped.stderr)
-            .unwrap()
-            .contains("explicit_He_to_H_number_ratio")
-    );
+    let clipped_report = String::from_utf8(clipped.stderr).unwrap();
+    assert!(clipped_report.contains("explicit_He_to_H_number_ratio"));
+    assert!(clipped_report.contains(r#""emit_provider":"supplied_history""#));
+    assert!(clipped_report.contains(r#""supplied_rows":2"#));
+    assert!(clipped_report.contains(&format!(r#""T_gamma_emit_K":{:.17e}"#, 2.7255 * 5.)));
     let rows = String::from_utf8(clipped.stdout).unwrap();
     let temps: Vec<f64> = rows
         .lines()
         .skip(1)
         .map(|l| l.split('\t').nth(2).unwrap().parse().unwrap())
         .collect();
+    assert!(clipped_report.contains(&format!(r#""T_b_emit_K":{:.17e}"#, temps[0])));
     assert!((temps[0] - 101.8).abs() < 2e-14 && (temps[1] - 38.2).abs() < 2e-14);
 
     fs::write(&file, "z,xe\n0,0.01\n5,1.05\n").unwrap();

@@ -127,6 +127,7 @@ fn run() -> Result<(), String> {
     }
     let (table, report) =
         bass_table_in_coordinate(z_emit, z_end, dlna, &history, &composition, coordinate)?;
+    let mut temperature_emit = None;
     let format = match coordinate {
         HistoryCoordinate::Efold => {
             println!("eta\txe_per_H");
@@ -156,6 +157,9 @@ fn run() -> Result<(), String> {
                         Err(_) => return Err("temperature outside supplied interval".into()),
                     }
                 };
+                if i == 0 {
+                    temperature_emit = Some(t);
+                }
                 println!("{z:.17e}\t{xe:.17e}\t{t:.17e}");
             }
             "z"
@@ -167,8 +171,17 @@ fn run() -> Result<(), String> {
         "Y_He_0.2454_He_to_H_mass_ratio_3.97153"
     };
     let a1 = 1.0 + z_emit;
+    let t_gamma_emit = composition.t_cmb_k * a1;
+    let t_b_emit = temperature_emit.map_or("null".to_owned(), |t| format!("{t:.17e}"));
+    let supplied_rows = table.len() - report.saha_knots;
+    let emit_provider = if report.saha_knots == 0 {
+        "supplied_history"
+    } else {
+        "saha_equilibrium"
+    };
+
     eprintln!(
-        "{{\"schema\":\"rec.r153.early_history/1\",\"columns\":\"{format}\",\"clock\":\"N=ln[(1+z_emit)/(1+z)];z=a_ref/a-1\",\"xe_definition\":\"proper_n_e/proper_n_H\",\"Tb_unit\":\"K\",\"history_provider\":\"supplied_history\",\"prefix_provider\":\"saha_equilibrium\",\"history_interpolation\":\"linear_in_z_exact_interior_knots\",\"mass_convention\":\"{mass}\",\"z_emit\":{z_emit:e},\"z_end\":{z_end:e},\"z_join\":{},\"jump_at_join\":{:e},\"saha_knots\":{},\"history_knots\":{},\"xe_emit\":{:.17e},\"xe_end\":{:.17e},\"full_ionization_xe\":{:.17e},\"n_h0_m3\":{:.17e},\"t_cmb_k\":{:.17e},\"f_he\":{:.17e},\"n_h_emit_m3\":{:.17e},\"t_emit_k\":{:.17e},\"reference_h_emit_s\":{:.17e}}}",
+        "{{\"schema\":\"rec.r153.early_history/1\",\"columns\":\"{format}\",\"supplied_rows\":{supplied_rows},\"emit_provider\":\"{emit_provider}\",\"T_gamma_emit_K\":{t_gamma_emit:.17e},\"T_b_emit_K\":{t_b_emit},\"clock\":\"N=ln[(1+z_emit)/(1+z)];z=a_ref/a-1\",\"xe_definition\":\"proper_n_e/proper_n_H\",\"Tb_unit\":\"K\",\"history_provider\":\"supplied_history\",\"prefix_provider\":\"saha_equilibrium\",\"history_interpolation\":\"linear_in_z_exact_interior_knots\",\"mass_convention\":\"{mass}\",\"z_emit\":{z_emit:e},\"z_end\":{z_end:e},\"z_join\":{},\"jump_at_join\":{:e},\"saha_knots\":{},\"history_knots\":{},\"xe_emit\":{:.17e},\"xe_end\":{:.17e},\"full_ionization_xe\":{:.17e},\"n_h0_m3\":{:.17e},\"t_cmb_k\":{:.17e},\"f_he\":{:.17e},\"n_h_emit_m3\":{:.17e},\"t_emit_k\":{:.17e},\"reference_h_emit_s\":{:.17e}}}",
         report
             .z_join
             .map_or("null".to_string(), |z| format!("{z:e}")),

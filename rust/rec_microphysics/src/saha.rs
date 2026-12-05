@@ -182,7 +182,7 @@ impl Composition {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct JoinReport {
-    /// Highest redshift owned by the supplied history (None: no Saha prefix).
+    /// Boundary shared by equilibrium and supplied segments (None for a single provider).
     pub z_join: Option<f64>,
     /// Saha value minus the history value at `z_join`.
     pub jump_at_join: f64,

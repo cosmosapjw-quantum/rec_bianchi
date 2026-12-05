@@ -20,6 +20,8 @@ def optical_depth(knots, weight, atol=1e-10, evaluations=1000000):
         if not isfinite(weight) or weight < 0:
             raise ValueError("invalid declared constant measure")
         tau = fsum((b-a)*weight*(0.5*x+0.5*y) for (a,x),(b,y) in cells)
+        if not isfinite(tau):
+            raise ArithmeticError("nonfinite optical depth")
         return tau, {"method":"exact_affine_stock","evaluations":0,"subdivisions":0}
     used = 0
     splits = 0
@@ -37,7 +39,10 @@ def optical_depth(knots, weight, atol=1e-10, evaluations=1000000):
             if not isfinite(w) or w < 0:
                 raise ValueError("nonnegative finite physical weight required")
             t = (s-a)/(b-a)
-            return w*((1-t)*x+t*y)
+            value = w*((1-t)*x+t*y)
+            if not isfinite(value):
+                raise ArithmeticError("nonfinite optical integrand")
+            return value
         m = 0.5*a + 0.5*b
         pending = [(a,b,sample(a),sample(m),sample(b),atol*((b-a)/span))]
         while pending:
@@ -49,6 +54,8 @@ def optical_depth(knots, weight, atol=1e-10, evaluations=1000000):
             f1,f3 = sample(lm), sample(rm)
             coarse = (r-l)*(fl+4*fm+fr)/6
             fine = (r-l)*(fl+4*f1+2*fm+4*f3+fr)/12
+            if not isfinite(fine) or not isfinite(coarse):
+                raise ArithmeticError("nonfinite optical quadrature sum")
             indicator = abs(fine-coarse)/15
             if indicator <= tol:
                 terms.append(fine)

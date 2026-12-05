@@ -6,7 +6,11 @@
 
 과학 기준은 `research/rec-thermal-twopath-20261202`의 `72ff20db50548eb7b2717eecc57ab0bd220b98fc`이다. 원래 `PR-05C2C1B2B1E1C`는 `PARTIAL_ADVANCE_NOT_ADMITTED`이고 completed-node delta는 0이다. 최신 native 경로의 부분 성과와 이 원래 admission 의무를 함께 읽는다.
 
-## 즉시 착수 가능한 작업
+## 현 브랜치의 REC.R1 실행 결과
+
+2026-12-05 REC.R1의 provider 및 export 조건을 충족했다. 8,001개 원본 (z, x_e, T_m) knot와 45개의 평형 prefix를 대조했고 기존 eta 출력의 byte identity를 확인했다. 재실행 명령, 다음 노드와 원래 owner-swap 상태는 [현지 인계](research/rec_r1_qualified_history_20261205/CONTINUE.md)에 있다. 아래는 선행 dossier를 작성했을 당시의 초기 wave다.
+
+## dossier 작성 시 착수 가능한 작업
 
 1. **REC.R1** — 최신 source/provider identity를 고정하고 R160의 별도 `--columns z` exporter를 검토한다. 현재 baseline에 이미 들어 있다고 가정하지 않는다. Legacy eta/xe 출력과 supplied-history provenance를 보존한다.
 2. **REC.R3** — 고정 bath와 같은 초기조건에서 원자 포획·열원의 source matching을 진행한다. 현행 N48/q192 차이와 281/561 graph 차이는 서로 다른 오차이며, 무조건 같은 종류로 합치지 않는다.
