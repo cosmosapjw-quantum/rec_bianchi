@@ -1,3 +1,9 @@
+# Current development pointer —5 December2026
+
+Read `PLAN-NEXT.md` and `docs/plans/2026-12-05-rkte-co-development.md`. Native source baseline72ff20db, original admission PARTIAL_ADVANCE_NOT_ADMITTED, new acceptance delta0. The state record below is historical and retains its original dates/counts.
+
+---
+
 # Current state
 
 - Durable local stage: **PR-05C2C1B2B1E1B0 / v0.75**.

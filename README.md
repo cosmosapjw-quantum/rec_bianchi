@@ -1,5 +1,14 @@
 # rec_bianchi — Full Bianchi–HyRec durable research backup
 
+<!-- BEGIN RKTE CO-DEVELOPMENT 2026-12-05 -->
+> **2026-12-05 공동 개발 진입점:** [PLAN-NEXT.md](PLAN-NEXT.md) → [RKTE 공동 개발계획](docs/plans/2026-12-05-rkte-co-development.md) 및 [Dossier XIV](docs/dossier/Dossier_XIV_REC_RKTE_Extension.tex).
+>
+> 과학 기준은 `research/rec-thermal-twopath-20261202`의 `72ff20db50548eb7b2717eecc57ab0bd220b98fc`이다. BASS에서 세 repo를 병행 조정하되 REC의 독립 원자·복사·열 진화 소유권을 보존한다. 아래 historical v0.75 기록과 원래 `PR-05C2C1B2B1E1C = PARTIAL_ADVANCE_NOT_ADMITTED`는 그대로 유효하다. 새 계획은 누적 native 성과를 연결하며 원래 science admission을 완료로 올리지 않는다.
+<!-- END RKTE CO-DEVELOPMENT 2026-12-05 -->
+
+
+
+
 This public repository is the durable active workspace for the scalar Full
 Bianchi–HyRec program: homogeneous all-11 Bianchi backgrounds, tetrad and 1+3
 formalism, finite tilt, nonlinear large shear, HYREC-grade atomic physics and
@@ -76,3 +85,4 @@ three v0.75 source commits, rerun all gates, and never rewrite shared history.
 - Scientific: `python scripts/verify_repo.py --scientific`.
 - v0.75 regeneration: `python scripts/run_pr05c2c1b2b1e1b0_dynamic_ownership_stage.py`.
 - Git-bundle export: `python scripts/export_git_bundle_delivery.py --help`.
+
