@@ -25,3 +25,7 @@ Independent route: dP/dt=-b x P. Subtract a second equation with the same b and 
 ## R7 · execute finite chart and convexity witnesses
 
 The exact rational controls in theory_witness.py test a nonlinear chart z=2/(1+t)-1, t in [0,1], opacity=(1+t)^2 per unit test time. Both charts integrate to 7/3. A chord in t integrates to 5/2, giving error 1/6 below 1/4. With a dimensionless stock exactly affine in z, rebuilding the chord in t changes the midpoint (1/3 versus 1/2). Separate finite-precision witnesses demonstrate that temperature at the upper join must be selected using ownership recorded when building rows. See theory_witness.json for executed counts.
+
+## R8 · admit conditional estimates and isolate the donor defect
+
+The path-measure identity and conditional interpolation bound follow for the given nonnegative rate and finite smooth cells. Neither provides a global closure or a fitted cosmological rate. R160's unrestricted fallback to T_gamma if no Tm_K exists is unqualified for a supplied late-time history. Its inverse-log reclassification may switch thermal owner near the join. Port its CLI format but use original z knots/explicit prefix count and require positive finite supplied temperatures only in z mode; leave legacy two-column parsing alone. No floating comparison to reconstructed z selects a provider.
