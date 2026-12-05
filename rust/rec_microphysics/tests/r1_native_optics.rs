@@ -56,3 +56,25 @@ fn per_ray_results_and_failures_are_identical() {
     assert!(matches!(a[10], Err(Error::Measure)) && a[11].is_ok());
     assert_eq!(h.ray_batch(2, w, 1e-10, 1600, 4).unwrap().1, 1);
 }
+#[test]
+fn native_replay_runs_without_an_interpreter() {
+    use std::path::Path;
+    use std::process::Command;
+    let fixture=Path::new(env!("CARGO_MANIFEST_DIR")).join("../../research/rec_r3o_grid_frontiers_20261019/reused_h_trace_001/producer_inputs/independent_integer_z_history.csv");
+    let exe = env!("CARGO_BIN_EXE_rec_r1_replay");
+    for args in [
+        vec!["controls"],
+        vec!["reference", fixture.to_str().unwrap()],
+    ] {
+        let out = Command::new(exe)
+            .env("PATH", "")
+            .args(&args)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+}
