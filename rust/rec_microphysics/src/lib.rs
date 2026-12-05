@@ -16,3 +16,5 @@ pub mod angular_line;
 pub mod saha;
 
 pub mod rec_integrated;
+
+pub mod optical_readout;
